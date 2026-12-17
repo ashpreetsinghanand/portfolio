@@ -1,0 +1,76 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Rider notification service · Ashpreet Singh Anand</title>
+<meta name="description" content="A notification server I built at EMotorad: Firebase Functions read ride and service events from Kafka, work out who is due, and push reminders with custom sounds through Firebase Cloud Messaging.">
+<link rel="icon" href="/favicon.svg">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600&family=JetBrains+Mono:wght@400;500;600&family=Space+Grotesk:wght@500;600&family=STIX+Two+Text:ital@0;1&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="/projects/walk.css">
+</head>
+<body>
+<div class="bar"><span>Rider notification service · interactive walkthrough</span><a href="/#showcase">✕ Close</a></div>
+<div class="wrap">
+  <aside class="left">
+    <h1>Service-due reminders for every EMotorad rider</h1>
+    <p class="lede">A notification server I built at EMotorad: Firebase Functions read ride and service events from Kafka, work out who is due, and push reminders with custom sounds through Firebase Cloud Messaging.</p>
+    <div class="stats three"><div class="stat"><b>Kafka</b><span>event stream in</span></div><div class="stat"><b>FCM</b><span>push to iOS + Android</span></div><div class="stat"><b>Automated</b><span>scheduled reminders</span></div></div>
+    <div class="case"><div><b>My role</b><p>Designed and built the service end to end as an SDE at EMotorad: the Kafka consumers, the scheduling logic and the FCM delivery.</p></div><div><b>Built with</b><div class="chips"><span>Kafka</span><span>Firebase Functions</span><span>FCM</span><span>Node.js</span><span>MongoDB</span></div></div></div>
+    <section class="step" data-i="0">
+      <div class="k">Step 1 · Events</div>
+      <h2>Rides and service visits land on Kafka</h2>
+      <p>The app and backend publish events (a ride ended, the odometer moved, a service was logged) to Kafka topics. Kafka keeps them in order per rider and lets any number of services read them.</p>
+      <div class="math">partition(<i>e</i>) = hash(rider<sub><i>e</i></sub>) mod <i>N</i></div>
+      <ul class="defs"><li><code>e</code> one event</li><li><code>N</code> number of partitions in the topic</li><li><code>partition</code> which log the event goes to</li></ul>
+      <div class="ex"><b>EXAMPLE</b>With N = 6, every event for rider 4127 hashes to the same partition, say 3, so their odometer updates are read in the order they happened.</div>
+    </section>
+    <section class="step" data-i="1">
+      <div class="k">Step 2 · Consume</div>
+      <h2>Firebase Functions read the topics</h2>
+      <p>A consumer function subscribes to the topics, updates each rider's state (distance since last service, last visit date) and commits its offset, so after a restart it picks up exactly where it stopped.</p>
+      <div class="math">lag = offset<sub>latest</sub> − offset<sub>committed</sub></div>
+      <ul class="defs"><li><code>offset</code> position of a message in its partition</li><li><code>lag</code> how many events are still unread</li></ul>
+      <div class="ex"><b>EXAMPLE</b>Latest offset 18,240, committed 18,204: lag is 36 events, a few seconds of work. A growing lag means the consumer is falling behind.</div>
+    </section>
+    <section class="step" data-i="2">
+      <div class="k">Step 3 · Who is due</div>
+      <h2>A scheduled job finds riders who are due</h2>
+      <p>Once a day a scheduled function scans rider state and picks everyone whose bike is due for service, by distance or by time, whichever comes first.</p>
+      <div class="math">due(<i>u</i>) ⇔ km<sub><i>u</i></sub> ≥ <i>K</i> &nbsp;∨&nbsp; days<sub><i>u</i></sub> ≥ <i>D</i></div>
+      <ul class="defs"><li><code>km_u</code> distance since rider u's last service</li><li><code>days_u</code> days since that service</li><li><code>∨</code> means “or”</li></ul>
+      <div class="ex"><b>EXAMPLE</b>With K = 500 km and D = 90 days: a rider at 520 km is due; one at 200 km but 95 days is due too; one at 200 km and 30 days is not.</div>
+    </section>
+    <section class="step" data-i="3">
+      <div class="k">Step 4 · Fan out</div>
+      <h2>Send in batches through Firebase Cloud Messaging</h2>
+      <p>The due list becomes push messages. FCM takes up to 500 device tokens per multicast call, so the list is cut into batches, and tokens FCM reports as dead are removed.</p>
+      <div class="math">batches = ⌈ <i>n</i> / 500 ⌉</div>
+      <ul class="defs"><li><code>n</code> device tokens to notify</li><li><code>⌈ ⌉</code> round up</li></ul>
+      <div class="ex"><b>EXAMPLE</b>1,240 due riders → ⌈1240 / 500⌉ = 3 calls: 500, 500 and 240 tokens.</div>
+    </section>
+    <section class="step" data-i="4">
+      <div class="k">Step 5 · On the phone</div>
+      <h2>Each reminder sounds like what it is</h2>
+      <p>Notifications carry a type, and the app plays a custom sound per type, so a service reminder sounds different from a ride summary. Tapping it opens the booking screen.</p>
+      <div class="math">sound(<i>m</i>) = S[type(<i>m</i>)]</div>
+      <ul class="defs"><li><code>m</code> a message</li><li><code>S</code> the sound for each message type</li></ul>
+      <div class="ex"><b>EXAMPLE</b>type = service_due plays the service chime; type = ride_summary plays the default tone.</div>
+    </section>
+    <p class="note">The examples use made-up names and sizes to show the idea. The numbers in the boxes up top are real.</p>
+    <div class="more-walks">More walkthroughs: <a href="/projects/video-streaming">Video streaming</a> <a href="/projects/ai-coworkers">AI coworkers</a> <a href="/projects/gtm-lead-engine">GTM lead engine</a> <a href="/projects/release-pipeline">Release pipeline</a></div>
+  </aside>
+  <main class="stage">
+    <canvas id="c" aria-label="Animated diagram of Rider notification service"></canvas>
+    <div class="cap"><div class="n" id="capn"></div><div class="t" id="capt"></div></div>
+    <div class="ctl"><button id="play">▶ Play</button><button id="reset">⟲ View</button></div>
+    <div class="hint">Drag to rotate the scene.</div>
+    <nav class="steps" id="steps"></nav>
+  </main>
+</div>
+<script>window.WALK = {"nodes": [{"id": "bikes", "x": -7.5, "z": 0, "w": 1.8, "d": 2.4, "h": 0.35, "kind": "grid", "cols": 3, "rows": 4, "label": "e-bikes + app"}, {"id": "kafka", "x": -4.2, "z": 0, "w": 1.3, "d": 1.8, "h": 1.4, "kind": "stack", "layers": 4, "label": "Kafka topics"}, {"id": "fn", "x": -0.9, "z": 0.9, "w": 1.4, "d": 1.2, "h": 0.9, "label": "consumer fn"}, {"id": "cron", "x": -0.9, "z": -2.2, "w": 1.2, "d": 1.0, "h": 0.6, "label": "daily schedule"}, {"id": "db", "x": 2.3, "z": -0.6, "w": 1.3, "d": 1.5, "h": 1.2, "kind": "stack", "layers": 3, "label": "rider state"}, {"id": "fcm", "x": 5.2, "z": 0, "w": 1.4, "d": 1.4, "h": 1.0, "label": "FCM"}, {"id": "phones", "x": 8.3, "z": 0, "w": 1.8, "d": 2.6, "h": 0.5, "kind": "grid", "cols": 3, "rows": 4, "label": "riders' phones"}], "steps": [{"name": "Events", "title": "Everything is an event", "lit": ["bikes", "kafka"], "flows": [["bikes", "kafka", "b", 4]], "tags": {"kafka": "ride.ended \u00b7 odo.update"}}, {"name": "Consume", "title": "A function per topic", "lit": ["kafka", "fn", "db"], "flows": [["kafka", "fn", "g", 4], ["fn", "db", "g", 2]], "tags": {"fn": "offset 18,204"}}, {"name": "Who is due", "title": "Decide who needs a reminder", "lit": ["cron", "db"], "flows": [["cron", "db", "y", 3]], "tags": {"db": "due: 1,240 riders"}}, {"name": "Fan out", "title": "Batch sends through FCM", "lit": ["db", "fcm"], "flows": [["db", "fcm", "g", 5]], "tags": {"fcm": "3 batches"}}, {"name": "On the phone", "title": "Custom sound, deep link", "lit": ["fcm", "phones"], "flows": [["fcm", "phones", "g", 6]], "tags": {"phones": "\ud83d\udd14 service due"}}]};</script>
+<script src="/projects/walk.js"></script>
+</body>
+</html>

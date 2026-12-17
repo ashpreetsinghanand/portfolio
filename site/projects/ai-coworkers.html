@@ -1,0 +1,84 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Real-time AI coworkers · Ashpreet Singh Anand</title>
+<meta name="description" content="At Zero, learners present, answer questions and co-work with AI agents over live voice and video. I built these agents on LiveKit Agents and FastAPI, with self-hosted speech-to-text, text-to-speech and LLMs.">
+<link rel="icon" href="/favicon.svg">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600&family=JetBrains+Mono:wght@400;500;600&family=Space+Grotesk:wght@500;600&family=STIX+Two+Text:ital@0;1&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="/projects/walk.css">
+</head>
+<body>
+<div class="bar"><span>Real-time AI coworkers · interactive walkthrough</span><a href="/#showcase">✕ Close</a></div>
+<div class="wrap">
+  <aside class="left">
+    <h1>AI coworkers you can talk to, live</h1>
+    <p class="lede">At Zero, learners present, answer questions and co-work with AI agents over live voice and video. I built these agents on LiveKit Agents and FastAPI, with self-hosted speech-to-text, text-to-speech and LLMs.</p>
+    <div class="stats three"><div class="stat"><b>3 agents</b><span>evaluator · Q&A · partner</span></div><div class="stat"><b>Self-hosted</b><span>Whisper · Kokoro · Qwen</span></div><div class="stat"><b>LiveKit</b><span>WebRTC rooms</span></div></div>
+    <div class="case"><div><b>My role</b><p>Built the agents and their voice pipeline at Zero, and self-hosted the speech and language models they run on.</p></div><div><b>Built with</b><div class="chips"><span>LiveKit Agents</span><span>Python</span><span>FastAPI</span><span>Whisper</span><span>Kokoro</span><span>Qwen</span><span>LiteLLM</span></div></div></div>
+    <section class="step" data-i="0">
+      <div class="k">Step 1 · Join</div>
+      <h2>The learner and the agents join one LiveKit room</h2>
+      <p>The learner's desktop app joins a LiveKit room over WebRTC. Agent workers join the same room as participants, so they hear and see the session like a person would.</p>
+      <div class="math">room = {learner} ∪ {agent<sub>1</sub>, …, agent<sub><i>m</i></sub>}</div>
+      <ul class="defs"><li><code>m</code> number of AI agents in the session</li><li><code>∪</code> means “together with”</li></ul>
+      <div class="ex"><b>EXAMPLE</b>A presentation session puts the learner, an evaluator agent and a Q&A agent in one room.</div>
+    </section>
+    <section class="step" data-i="1">
+      <div class="k">Step 2 · Hear</div>
+      <h2>Hear the learner and know when they stopped</h2>
+      <p>Audio streams to a self-hosted Whisper model. Voice activity detection decides when the learner has finished a turn, so the agent replies at the right moment instead of interrupting.</p>
+      <div class="math">turn ends ⇔ silence ≥ τ</div>
+      <ul class="defs"><li><code>silence</code> time since the learner last spoke</li><li><code>τ</code> the pause threshold</li></ul>
+      <div class="ex"><b>EXAMPLE</b>With τ = 0.6 s, a 0.3 s breath mid-sentence keeps listening; a 0.8 s pause ends the turn.</div>
+    </section>
+    <section class="step" data-i="2">
+      <div class="k">Step 3 · Think</div>
+      <h2>Think with self-hosted models behind one gateway</h2>
+      <p>The transcript plus the scenario's context goes to LiteLLM, which routes to a self-hosted Qwen model and can fall back to another provider if it is slow or down.</p>
+      <div class="math">model = first { <i>m</i> ∈ [<i>m</i><sub>1</sub>, <i>m</i><sub>2</sub>, …] : healthy(<i>m</i>) }</div>
+      <ul class="defs"><li><code>[m1, m2, …]</code> models in order of preference</li><li><code>healthy(m)</code> the model is answering in time</li></ul>
+      <div class="ex"><b>EXAMPLE</b>Qwen is healthy, so it answers. If it times out, the same request goes to the next model in the list.</div>
+    </section>
+    <section class="step" data-i="3">
+      <div class="k">Step 4 · Speak</div>
+      <h2>Speak while still thinking</h2>
+      <p>Kokoro TTS turns the reply into audio and streams it into the room as soon as the first words are ready, so the learner hears an answer quickly instead of waiting for the whole reply.</p>
+      <div class="math">latency ≈ <i>t</i><sub>STT</sub> + <i>t</i><sub>LLM, first token</sub> + <i>t</i><sub>TTS, first chunk</sub></div>
+      <ul class="defs"><li><code>t_STT</code> time to finish the transcript</li><li><code>first token / chunk</code> streaming starts before the end</li></ul>
+      <div class="ex"><b>EXAMPLE</b>Say 250 ms + 350 ms + 150 ms ≈ 0.75 s to the first spoken word, instead of several seconds for the full reply.</div>
+    </section>
+    <section class="step" data-i="4">
+      <div class="k">Step 5 · Agents</div>
+      <h2>Several agents, each with one job</h2>
+      <p>The presentation evaluator scores delivery and content, the Q&A agent asks follow-up questions, and the co-working partner helps during tasks. Each is its own agent with its own prompt and tools.</p>
+      <div class="math">score = Σ<sub><i>c</i></sub> <i>w</i><sub><i>c</i></sub> · rating<sub><i>c</i></sub></div>
+      <ul class="defs"><li><code>c</code> a rubric criterion, like clarity or structure</li><li><code>w_c</code> its weight</li></ul>
+      <div class="ex"><b>EXAMPLE</b>Clarity 4/5 × 0.4 + structure 3/5 × 0.3 + answers 5/5 × 0.3 = 0.32 + 0.18 + 0.30 = 0.80.</div>
+    </section>
+    <section class="step" data-i="5">
+      <div class="k">Step 6 · Back to you</div>
+      <h2>Back to the learner in real time</h2>
+      <p>Agent audio and any on-screen cues come back through the same room. The whole loop repeats every turn for the length of the session.</p>
+      <div class="math">session = turn<sub>1</sub> → turn<sub>2</sub> → … → feedback</div>
+      <ul class="defs"><li><code>turn</code> one hear → think → speak loop</li></ul>
+      <div class="ex"><b>EXAMPLE</b>A 10-minute presentation might be 20 turns of Q&A, then the evaluator's written feedback.</div>
+    </section>
+    <p class="note">The examples use made-up names and sizes to show the idea. The numbers in the boxes up top are real.</p>
+    <div class="more-walks">More walkthroughs: <a href="/projects/fcm-notifications">Rider notifications</a> <a href="/projects/video-streaming">Video streaming</a> <a href="/projects/gtm-lead-engine">GTM lead engine</a> <a href="/projects/release-pipeline">Release pipeline</a></div>
+  </aside>
+  <main class="stage">
+    <canvas id="c" aria-label="Animated diagram of Real-time AI coworkers"></canvas>
+    <div class="cap"><div class="n" id="capn"></div><div class="t" id="capt"></div></div>
+    <div class="ctl"><button id="play">▶ Play</button><button id="reset">⟲ View</button></div>
+    <div class="hint">Drag to rotate the scene.</div>
+    <nav class="steps" id="steps"></nav>
+  </main>
+</div>
+<script>window.WALK = {"nodes": [{"id": "learner", "x": -7.5, "z": 0, "w": 1.2, "d": 1.0, "h": 1.0, "label": "learner"}, {"id": "room", "x": -4.3, "z": 0, "w": 1.6, "d": 1.8, "h": 1.2, "kind": "stack", "layers": 3, "label": "LiveKit room"}, {"id": "stt", "x": -1.0, "z": -1.8, "w": 1.2, "d": 1.0, "h": 0.8, "label": "Whisper STT"}, {"id": "llm", "x": 2.2, "z": -0.6, "w": 1.4, "d": 1.4, "h": 1.4, "kind": "stack", "layers": 4, "label": "LiteLLM \u2192 Qwen"}, {"id": "tts", "x": -1.0, "z": 1.6, "w": 1.2, "d": 1.0, "h": 0.8, "label": "Kokoro TTS"}, {"id": "agents", "x": 5.6, "z": 0, "w": 1.8, "d": 2.2, "h": 0.6, "kind": "grid", "cols": 1, "rows": 3, "label": "evaluator \u00b7 Q&A \u00b7 partner"}], "steps": [{"name": "Join", "title": "Everyone joins one room", "lit": ["learner", "room"], "flows": [["learner", "room", "b", 4]], "tags": {"room": "WebRTC"}}, {"name": "Hear", "title": "Speech to text, turn by turn", "lit": ["room", "stt"], "flows": [["room", "stt", "b", 5]], "tags": {"stt": "\u201c\u2026our Q3 plan\u2026\u201d"}}, {"name": "Think", "title": "One API, many models", "lit": ["stt", "llm"], "flows": [["stt", "llm", "g", 4]], "tags": {"llm": "qwen \u2713"}}, {"name": "Speak", "title": "Stream the answer back", "lit": ["llm", "tts", "room"], "flows": [["llm", "tts", "g", 4], ["tts", "room", "g", 4]], "tags": {"tts": "speaking"}}, {"name": "Agents", "title": "Different agents, different jobs", "lit": ["room", "agents", "llm"], "flows": [["room", "agents", "b", 3], ["agents", "llm", "g", 3]], "tags": {"agents": "scoring\u2026"}}, {"name": "Back to you", "title": "The learner hears and sees it", "lit": ["room", "learner"], "flows": [["room", "learner", "g", 5]], "tags": {"learner": "\ud83d\udd0a agent"}}]};</script>
+<script src="/projects/walk.js"></script>
+</body>
+</html>

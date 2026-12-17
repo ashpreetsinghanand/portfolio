@@ -27,6 +27,7 @@
     <a class="pill" href="/"><span class="dot"></span>Ashpreet<span class="hide-sm">&nbsp;Singh Anand</span></a>
     <nav class="nav">
       <a class="pill hide-sm" href="#wins">Wins</a>
+      <a class="pill hide-sm" href="#showcase">Showcase</a>
       <a class="pill hide-sm" href="#work">Work</a>
       <a class="pill hide-sm" href="#projects">Projects</a>
       <button class="pill" data-theme-toggle aria-label="Toggle dark mode">◐</button>
@@ -48,7 +49,7 @@
       <p class="highlights">
         <b>Real-time voice &amp; video AI agents on LiveKit.</b> Cut dev → prod deploys to <b>under 10 minutes</b>.
         <b>Semantic versioning across 12 repos</b> with one-click rollback. Locked down <b>every backend endpoint</b>.
-        Grew the CRM to <b>537K leads in ~5 weeks</b>. <b>1st place at the Lingo.dev Hackathon.</b>
+        Built a <b>2.1M-lead</b> GTM database from zero. <b>1st place at the Lingo.dev Hackathon.</b>
       </p>
       <div class="cta">
         <a class="btn" href="#work">See the work ↓</a>
@@ -76,19 +77,71 @@
   </div>
 
   <section id="wins" class="reveal">
-    <div class="sec-head"><h2>Biggest wins at Zero</h2><span class="rule"></span></div>
-    <p class="wins-lede">Measured before and after, from my merged PRs. Together with ~$1K/month of LLM spend cut, while weekly users grew 55 → 9.6K on infrastructure I own.</p>
+    <div class="sec-head"><h2>Biggest wins at Zero: peak → now</h2><span class="rule"></span></div>
+    <p class="wins-lede">Each card goes from the worst it got to where it is today, from my merged PRs and audits. Plus an estimated ~$1K/month of LLM spend cut, while weekly users grew 55 → 9.6K on infrastructure I own.</p>
     <div class="wins">
-<div class="win"><div class="wa">CI/CD</div><div class="wb"><s>14–26</s> → <b>5.6</b> <small>min</small></div><div class="wbar"><i></i><i style="--w:22%"></i></div><p>Dev Windows desktop build. Moved build, signing and publish onto Linux spot runners.</p></div>
-<div class="win"><div class="wa">CI/CD</div><div class="wb"><s>250</s> → <b>40</b> <small>sec</small></div><div class="wbar"><i></i><i style="--w:16%"></i></div><p>Mac code signing per build, on every ring. Signing now runs in parallel.</p></div>
-<div class="win"><div class="wa">Cost</div><div class="wb"><s>$0.18</s> → <b>$0.008</b> <small>per push</small></div><div class="wbar"><i></i><i style="--w:4%"></i></div><p>Required check on every PR push to the busiest repo, moved off Windows CodeBuild to spot. 22× cheaper.</p></div>
-<div class="win"><div class="wa">Cost · AI · est.</div><div class="wb"><s>98.5%</s> → <b>~25%</b> <small>fallback</small></div><div class="wbar"><i></i><i style="--w:25%"></i></div><p>Share of cheap-model LLM calls that overflowed to a pricier model. Fixed the token budget: ~$335/month saved.</p></div>
-<div class="win"><div class="wa">Cost · AI</div><div class="wb"><s>$62</s> → <b>$40</b> <small>/day cap</small></div><div class="wbar"><i></i><i style="--w:65%"></i></div><p>AI bug-fix agent: $1,850 in one month. Added a hard daily cap and made the top model opt-in.</p></div>
-<div class="win"><div class="wa">CI/CD</div><div class="wb"><s>15½</s> → <b>9</b> <small>min</small></div><div class="wbar"><i></i><i style="--w:58%"></i></div><p>Desktop release critical path, plus a 10-minute Windows signing reinstall removed from every build.</p></div>
+<div class="win"><div class="wa">CI/CD</div><div class="wb"><s>26</s> → <b>5.6</b> <small>min</small></div><div class="wbar"><i></i><i style="--w:22%"></i></div><p>Dev Windows desktop build, from its worst (14–26 min) to now. Build, sign and publish moved onto Linux spot runners.</p></div>
+<div class="win"><div class="wa">CI/CD</div><div class="wb"><s>422</s> → <b>36</b> <small>sec</small></div><div class="wbar"><i></i><i style="--w:9%"></i></div><p>Mac code signing at its slowest ring. Now 36–40 s on every ring with parallel signing.</p></div>
+<div class="win"><div class="wa">Cost · est.</div><div class="wb"><s>$0.18</s> → <b>$0.008</b> <small>per push</small></div><div class="wbar"><i></i><i style="--w:4%"></i></div><p>Required check on every PR push to the busiest repo, off Windows CodeBuild onto spot. 22× cheaper.</p></div>
+<div class="win"><div class="wa">Cost · AI</div><div class="wb"><s>$1,850</s> → <b>≤$1,200</b> <small>/month</small></div><div class="wbar"><i></i><i style="--w:65%"></i></div><p>AI bug-fix agent at its peak month. Hard $40/day cap and the top model made opt-in.</p></div>
+<div class="win"><div class="wa">Cost · AI · est.</div><div class="wb"><s>98.5%</s> → <b>~25%</b> <small>overflow</small></div><div class="wbar"><i></i><i style="--w:25%"></i></div><p>Cheap-model LLM calls spilling to a pricier model. Fixed the token budget: ~$335/month saved.</p></div>
+<div class="win"><div class="wa">GTM</div><div class="wb"><s>0</s> → <b>2.1M</b> <small>leads</small></div><div class="wbar"><i style="width:3%"></i><i style="--w:100%"></i></div><p>Lead database built from scratch, plus 279K accounts: 244K companies and 34K universities.</p></div>
 <div class="win"><div class="wa">Performance</div><div class="wb"><s>225</s> → <b>38</b> <small>MB</small></div><div class="wbar"><i></i><i style="--w:17%"></i></div><p>Desktop app world-map memory at rest. Install size 220 MB → 149 MB.</p></div>
 <div class="win"><div class="wa">Reliability</div><div class="wb"><s>~15</s> → <b>0</b> <small>min</small></div><div class="wbar"><i></i><i style="--w:3%"></i></div><p>Deploy stall after AWS reclaims a spot machine. Now cancelled and re-run at once.</p></div>
     </div>
-    <a class="walk-cta" href="/projects/release-pipeline">▶ See how the release pipeline works, step by step</a>
+    <a class="walk-cta" href="#showcase">▶ See how it works: interactive walkthroughs</a>
+  </section>
+
+  <section id="showcase" class="reveal">
+    <div class="sec-head"><h2>How the work works</h2><span class="rule"></span></div>
+    <p class="wins-lede">Interactive walkthroughs of things I built. Each one takes about 2 minutes: drag the 3D scene, step through it, and see the idea behind every step.</p>
+    <div class="shows">
+      <a class="show" href="/projects/release-pipeline">
+        <svg class="flow" viewBox="0 0 314 80" aria-hidden="true"><path d="M22 40 C 67 10, 67 10, 112 40 S 157 70, 202 40 S 247 10, 292 40"/><rect x="4" y="26" width="36" height="28" rx="6"/><text x="22" y="72">repo</text><rect x="94" y="26" width="36" height="28" rx="6"/><text x="112" y="72">CI</text><rect x="184" y="26" width="36" height="28" rx="6"/><text x="202" y="72">rings</text><rect x="274" y="26" width="36" height="28" rx="6"/><text x="292" y="72">prod</text><circle r="3.5"><animateMotion dur="2.4s" begin="0.0s" repeatCount="indefinite" path="M22 40 C 67 10, 67 10, 112 40 S 157 70, 202 40 S 247 10, 292 40"/></circle><circle r="3.5"><animateMotion dur="2.4s" begin="0.6s" repeatCount="indefinite" path="M22 40 C 67 10, 67 10, 112 40 S 157 70, 202 40 S 247 10, 292 40"/></circle><circle r="3.5"><animateMotion dur="2.4s" begin="1.2s" repeatCount="indefinite" path="M22 40 C 67 10, 67 10, 112 40 S 157 70, 202 40 S 247 10, 292 40"/></circle><circle r="3.5"><animateMotion dur="2.4s" begin="1.8s" repeatCount="indefinite" path="M22 40 C 67 10, 67 10, 112 40 S 157 70, 202 40 S 247 10, 292 40"/></circle></svg>
+        <div class="sc">Platform · Zero</div>
+        <h3>Release pipeline</h3>
+        <div class="sb">&lt; 10 min <small>commit → prod</small></div>
+        <p>Learned test map, build-once images, 4 rings across 3 AWS regions, semver, one-command rollback.</p>
+        <div class="stack"><span class="tag">GitHub Actions</span><span class="tag">ECS</span><span class="tag">SSM</span></div>
+        <span class="open">▶ Open walkthrough</span>
+      </a>
+      <a class="show" href="/projects/ai-coworkers">
+        <svg class="flow" viewBox="0 0 314 80" aria-hidden="true"><path d="M22 40 C 67 10, 67 10, 112 40 S 157 70, 202 40 S 247 10, 292 40"/><rect x="4" y="26" width="36" height="28" rx="6"/><text x="22" y="72">learner</text><rect x="94" y="26" width="36" height="28" rx="6"/><text x="112" y="72">STT</text><rect x="184" y="26" width="36" height="28" rx="6"/><text x="202" y="72">LLM</text><rect x="274" y="26" width="36" height="28" rx="6"/><text x="292" y="72">TTS</text><circle r="3.5"><animateMotion dur="2.4s" begin="0.2s" repeatCount="indefinite" path="M22 40 C 67 10, 67 10, 112 40 S 157 70, 202 40 S 247 10, 292 40"/></circle><circle r="3.5"><animateMotion dur="2.4s" begin="0.8s" repeatCount="indefinite" path="M22 40 C 67 10, 67 10, 112 40 S 157 70, 202 40 S 247 10, 292 40"/></circle><circle r="3.5"><animateMotion dur="2.4s" begin="1.4s" repeatCount="indefinite" path="M22 40 C 67 10, 67 10, 112 40 S 157 70, 202 40 S 247 10, 292 40"/></circle><circle r="3.5"><animateMotion dur="2.4s" begin="2.0s" repeatCount="indefinite" path="M22 40 C 67 10, 67 10, 112 40 S 157 70, 202 40 S 247 10, 292 40"/></circle></svg>
+        <div class="sc">Applied AI · Zero</div>
+        <h3>Real-time AI coworkers</h3>
+        <div class="sb">3 agents <small>live voice + video</small></div>
+        <p>Learners present and talk to AI agents in real time, on self-hosted speech and language models.</p>
+        <div class="stack"><span class="tag">LiveKit</span><span class="tag">Whisper</span><span class="tag">Qwen</span></div>
+        <span class="open">▶ Open walkthrough</span>
+      </a>
+      <a class="show" href="/projects/gtm-lead-engine">
+        <svg class="flow" viewBox="0 0 314 80" aria-hidden="true"><path d="M22 40 C 67 10, 67 10, 112 40 S 157 70, 202 40 S 247 10, 292 40"/><rect x="4" y="26" width="36" height="28" rx="6"/><text x="22" y="72">sources</text><rect x="94" y="26" width="36" height="28" rx="6"/><text x="112" y="72">dedupe</text><rect x="184" y="26" width="36" height="28" rx="6"/><text x="202" y="72">score</text><rect x="274" y="26" width="36" height="28" rx="6"/><text x="292" y="72">CRM</text><circle r="3.5"><animateMotion dur="2.4s" begin="0.4s" repeatCount="indefinite" path="M22 40 C 67 10, 67 10, 112 40 S 157 70, 202 40 S 247 10, 292 40"/></circle><circle r="3.5"><animateMotion dur="2.4s" begin="1.0s" repeatCount="indefinite" path="M22 40 C 67 10, 67 10, 112 40 S 157 70, 202 40 S 247 10, 292 40"/></circle><circle r="3.5"><animateMotion dur="2.4s" begin="1.6s" repeatCount="indefinite" path="M22 40 C 67 10, 67 10, 112 40 S 157 70, 202 40 S 247 10, 292 40"/></circle><circle r="3.5"><animateMotion dur="2.4s" begin="2.2s" repeatCount="indefinite" path="M22 40 C 67 10, 67 10, 112 40 S 157 70, 202 40 S 247 10, 292 40"/></circle></svg>
+        <div class="sc">GTM · Zero</div>
+        <h3>GTM lead engine</h3>
+        <div class="sb">2.1M <small>leads built</small></div>
+        <p>Sourcing, de-duplication, enrichment and fit scoring into a CRM of 2.08M leads and 279K accounts.</p>
+        <div class="stack"><span class="tag">Postgres</span><span class="tag">Apify</span><span class="tag">Supabase</span></div>
+        <span class="open">▶ Open walkthrough</span>
+      </a>
+      <a class="show" href="/projects/fcm-notifications">
+        <svg class="flow" viewBox="0 0 314 80" aria-hidden="true"><path d="M22 40 C 67 10, 67 10, 112 40 S 157 70, 202 40 S 247 10, 292 40"/><rect x="4" y="26" width="36" height="28" rx="6"/><text x="22" y="72">bikes</text><rect x="94" y="26" width="36" height="28" rx="6"/><text x="112" y="72">Kafka</text><rect x="184" y="26" width="36" height="28" rx="6"/><text x="202" y="72">rules</text><rect x="274" y="26" width="36" height="28" rx="6"/><text x="292" y="72">phones</text><circle r="3.5"><animateMotion dur="2.4s" begin="0.6s" repeatCount="indefinite" path="M22 40 C 67 10, 67 10, 112 40 S 157 70, 202 40 S 247 10, 292 40"/></circle><circle r="3.5"><animateMotion dur="2.4s" begin="1.2s" repeatCount="indefinite" path="M22 40 C 67 10, 67 10, 112 40 S 157 70, 202 40 S 247 10, 292 40"/></circle><circle r="3.5"><animateMotion dur="2.4s" begin="1.8s" repeatCount="indefinite" path="M22 40 C 67 10, 67 10, 112 40 S 157 70, 202 40 S 247 10, 292 40"/></circle><circle r="3.5"><animateMotion dur="2.4s" begin="2.4s" repeatCount="indefinite" path="M22 40 C 67 10, 67 10, 112 40 S 157 70, 202 40 S 247 10, 292 40"/></circle></svg>
+        <div class="sc">Backend · EMotorad</div>
+        <h3>Rider notification service</h3>
+        <div class="sb">Kafka → FCM <small>automated reminders</small></div>
+        <p>Service-due reminders with custom sounds, from ride events on Kafka to every rider's phone.</p>
+        <div class="stack"><span class="tag">Kafka</span><span class="tag">Firebase</span><span class="tag">FCM</span></div>
+        <span class="open">▶ Open walkthrough</span>
+      </a>
+      <a class="show" href="/projects/video-streaming">
+        <svg class="flow" viewBox="0 0 314 80" aria-hidden="true"><path d="M22 40 C 67 10, 67 10, 112 40 S 157 70, 202 40 S 247 10, 292 40"/><rect x="4" y="26" width="36" height="28" rx="6"/><text x="22" y="72">video</text><rect x="94" y="26" width="36" height="28" rx="6"/><text x="112" y="72">encode</text><rect x="184" y="26" width="36" height="28" rx="6"/><text x="202" y="72">CDN</text><rect x="274" y="26" width="36" height="28" rx="6"/><text x="292" y="72">player</text><circle r="3.5"><animateMotion dur="2.4s" begin="0.8s" repeatCount="indefinite" path="M22 40 C 67 10, 67 10, 112 40 S 157 70, 202 40 S 247 10, 292 40"/></circle><circle r="3.5"><animateMotion dur="2.4s" begin="1.4s" repeatCount="indefinite" path="M22 40 C 67 10, 67 10, 112 40 S 157 70, 202 40 S 247 10, 292 40"/></circle><circle r="3.5"><animateMotion dur="2.4s" begin="2.0s" repeatCount="indefinite" path="M22 40 C 67 10, 67 10, 112 40 S 157 70, 202 40 S 247 10, 292 40"/></circle><circle r="3.5"><animateMotion dur="2.4s" begin="2.6s" repeatCount="indefinite" path="M22 40 C 67 10, 67 10, 112 40 S 157 70, 202 40 S 247 10, 292 40"/></circle></svg>
+        <div class="sc">Full-stack · Web3verse</div>
+        <h3>Course video streaming</h3>
+        <div class="sb">HLS <small>adaptive bitrate</small></div>
+        <p>Lessons that adapt to each connection, with a transcript that highlights and seeks word by word.</p>
+        <div class="stack"><span class="tag">HLS</span><span class="tag">React</span><span class="tag">Firebase</span></div>
+        <span class="open">▶ Open walkthrough</span>
+      </a>
+    </div>
   </section>
 
   <section class="reveal">
@@ -110,8 +163,8 @@
         <h3>Software Engineer</h3>
         <div class="org">Zero · AI career-readiness platform where learners practice real job scenarios with AI coworkers · 5,400+ merged PRs across 38 repos while weekly users grew 55 → 9.6K</div>
         <div class="tracks"><span class="tag g">Applied AI · May 2025</span><span class="tag g">Infra owner · Jan 2026</span><span class="tag g">GTM engineering · Sept 2026</span></div>
-<div class="proj"><div class="ph"><h4>Real-time AI coworkers (voice + video)</h4><span class="pw">May 2025 – Jan 2026</span></div><p class="po">Multi-agent voice/video sessions where learners present, answer questions and co-work with AI.</p><ul><li>Built the presentation evaluator, Q&amp;A and co-working-partner agents on <b>LiveKit Agents</b> + FastAPI.</li><li>Self-hosted <b>Whisper STT, Kokoro TTS and Qwen</b> behind LiteLLM; added Google Meet integration and a single shared WebSocket in the desktop app.</li></ul><div class="stack"><span class="tag">LiveKit</span><span class="tag">Python</span><span class="tag">FastAPI</span><span class="tag">Whisper</span><span class="tag">LiteLLM</span></div></div>
-<div class="proj"><div class="ph"><h4>4-ring release &amp; version platform</h4> <a class="walk" href="/projects/release-pipeline">▶ Interactive walkthrough</a><span class="pw">Jan – Dec 2026</span></div><p class="po">One release flow, dev1 → dev → staging → prod, across every service and 3 AWS regions.</p><ul><li>Cut dev → prod CI/CD to <b>under 10 minutes</b> with build-once image promotion through the rings.</li><li>Shipped <b>semantic versioning across 12 repos</b> and a release wizard: code freeze, ring-inherited version counters, one-click and Slack <b>/rollback</b>.</li><li>Pinned ECS task definitions to immutable SSM versions so every rollback is reproducible.</li></ul><div class="stack"><span class="tag">GitHub Actions</span><span class="tag">semantic-release</span><span class="tag">ECS Fargate</span><span class="tag">SSM</span><span class="tag">Node/TS</span></div></div>
+<div class="proj"><div class="ph"><h4>Real-time AI coworkers (voice + video)</h4> <a class="walk" href="/projects/ai-coworkers">▶ Walkthrough</a><span class="pw">May 2025 – Jan 2026</span></div><p class="po">Multi-agent voice/video sessions where learners present, answer questions and co-work with AI.</p><ul><li>Built the presentation evaluator, Q&amp;A and co-working-partner agents on <b>LiveKit Agents</b> + FastAPI.</li><li>Self-hosted <b>Whisper STT, Kokoro TTS and Qwen</b> behind LiteLLM; added Google Meet integration and a single shared WebSocket in the desktop app.</li></ul><div class="stack"><span class="tag">LiveKit</span><span class="tag">Python</span><span class="tag">FastAPI</span><span class="tag">Whisper</span><span class="tag">LiteLLM</span></div></div>
+<div class="proj"><div class="ph"><h4>4-ring release &amp; version platform</h4> <a class="walk" href="/projects/release-pipeline">▶ Walkthrough</a><span class="pw">Jan – Dec 2026</span></div><p class="po">One release flow, dev1 → dev → staging → prod, across every service and 3 AWS regions.</p><ul><li>Cut dev → prod CI/CD to <b>under 10 minutes</b> with build-once image promotion through the rings.</li><li>Shipped <b>semantic versioning across 12 repos</b> and a release wizard: code freeze, ring-inherited version counters, one-click and Slack <b>/rollback</b>.</li><li>Pinned ECS task definitions to immutable SSM versions so every rollback is reproducible.</li></ul><div class="stack"><span class="tag">GitHub Actions</span><span class="tag">semantic-release</span><span class="tag">ECS Fargate</span><span class="tag">SSM</span><span class="tag">Node/TS</span></div></div>
 <div class="proj"><div class="ph"><h4>Public edge backend</h4><span class="pw">Oct – Dec 2026</span></div><p class="po">A new public API service so internal backends can move behind the VPN.</p><ul><li>Built the service from scratch and ported login, social login, the OTA feed, billing relay and OAuth callbacks into it (<b>93 PRs</b>).</li><li>Moved the desktop, coworker, mobile and training-workspace clients onto it with no downtime.</li></ul><div class="stack"><span class="tag">Node/TS</span><span class="tag">Redis</span><span class="tag">ECS Fargate</span><span class="tag">OAuth</span></div></div>
 <div class="proj"><div class="ph"><h4>Desktop build &amp; OTA pipeline</h4><span class="pw">Jan – Dec 2026</span></div><p class="po">Faster, safer Electron releases for macOS, Windows, iOS and Android.</p><ul><li>Dev Windows build <b>14–26 → 5.6 min</b> by building on Linux spot; Mac code signing <b>250s → 40s</b>; release critical path <b>15½ → 9 min</b>; removed a 10-minute reinstall from every Windows build.</li><li>Unit-test CI <b>728s → 167s</b>, app memory <b>225MB → 38MB</b>, dist 220MB → 149MB.</li><li>OTA delta and downgrade updates; stalled updates now retry after 20s instead of freezing for 60s.</li></ul><div class="stack"><span class="tag">Electron</span><span class="tag">React</span><span class="tag">electron-builder</span><span class="tag">notarization</span></div></div>
 <div class="proj"><div class="ph"><h4>Production monitoring engine</h4><span class="pw">Sep – Dec 2026</span></div><p class="po">Watches APIs, WebSocket flows, background jobs, Redis and 13 Supabase projects.</p><ul><li>Grew coverage from <b>29 → 92</b> watched definitions and <b>84 → 276</b> targets across dev, staging and prod.</li><li>Added alerts for dead background loops, latency regressions and Redis nodes near full; audited prod alarms (only 3 of 99 notified anyone) and wrote the fix runbook.</li></ul><div class="stack"><span class="tag">Sentry</span><span class="tag">CloudWatch</span><span class="tag">SNS</span><span class="tag">Slack</span></div></div>
@@ -122,7 +175,7 @@
 <div class="proj"><div class="ph"><h4>LLM cost &amp; memory efficiency</h4><span class="pw">Aug – Dec 2026</span></div><p class="po">Know what every model call costs, and spend less on it.</p><ul><li>Root-caused Bedrock region misrouting; added 5xx retries, per-feature model routing and <b>prompt caching</b>.</li><li>Tagged every Bedrock call by service, env and route for per-run cost attribution; built a prompt-cache coverage tracker.</li><li>Fixed a token budget that pushed <b>98.5%</b> of cheap-model calls to a pricier model (~$335/month); capped an AI agent that cost $1,850/month at <b>$40/day</b>.</li><li>Compressed a 70MB pool (<b>13% of prod Redis</b>) and moved job embeddings to the database.</li></ul><div class="stack"><span class="tag">AWS Bedrock</span><span class="tag">Redis</span><span class="tag">Python</span><span class="tag">Node/TS</span></div></div>
 <div class="proj"><div class="ph"><h4>Cross-ring data sync</h4><span class="pw">Feb – Dec 2026</span></div><p class="po">Scenarios, assets and job data stay in step across environments.</p><ul><li>Twice-daily scenario sync (staging → dev → dev1) plus scheduled staging → prod, with backup and undo.</li><li>Per-scenario asset manifests on S3 for one-scenario restores; fixed a sync bug blocking 1,064 trainings.</li></ul><div class="stack"><span class="tag">Supabase</span><span class="tag">S3</span><span class="tag">Node/TS</span></div></div>
 <div class="proj"><div class="ph"><h4>Ops agents &amp; MCP server</h4><span class="pw">2026</span></div><p class="po">AI tooling the team uses to run production.</p><ul><li>Built an <b>OAuth-secured MCP server</b> for ops data and a Claude-powered agent that triages bugs and opens PRs.</li><li>Temporal kill switches for 14 workflow types.</li></ul><div class="stack"><span class="tag">MCP</span><span class="tag">Claude</span><span class="tag">Temporal</span><span class="tag">OAuth</span></div></div>
-<div class="proj"><div class="ph"><h4>GTM lead engine</h4><span class="pw">Sep – Nov 2026</span></div><p class="po">Lead data and campaign tooling for the North American launch.</p><ul><li>Grew the CRM to <b>537K leads with email in ~5 weeks</b> (210K in one week against a 150K goal) at ~$0.014 per lead.</li><li>Bulk import, recruiter and university sources, fit scoring, funnel analytics and do-not-contact controls.</li></ul><div class="stack"><span class="tag">Node/TS</span><span class="tag">Postgres</span><span class="tag">Apify</span></div></div>
+<div class="proj"><div class="ph"><h4>GTM lead engine</h4> <a class="walk" href="/projects/gtm-lead-engine">▶ Walkthrough</a><span class="pw">Sep – Dec 2026</span></div><p class="po">Lead data and campaign tooling for the North American launch.</p><ul><li>Built a <b>2.1M-lead database</b> (2.07M with email) plus <b>279K accounts</b>: 244K companies and 34K universities; the first 537K in ~5 weeks at ~$0.014 per lead.</li><li>Sourcing (Apify, Hunter, GitHub, IPEDS, CSV), email de-duplication, persona enrichment, weighted fit scoring, funnel analytics and do-not-contact controls.</li></ul><div class="stack"><span class="tag">Node/TS</span><span class="tag">Postgres</span><span class="tag">Apify</span><span class="tag">Supabase</span></div></div>
 </details>
       </div>
     </article>
@@ -134,7 +187,7 @@
         <div class="org">EMotorad · promoted from Full Stack Developer Intern (Oct 2024)</div>
 <div class="proj"><div class="ph"><h4>Vehicle analytics dashboards</h4></div><p class="po">Live fleet analytics for internal teams.</p><ul><li>Dashboards on <b>AWS Athena + Glue</b> with WebSocket live updates, rendering up to <b>1M data points</b> with 1-second zoom and Excel exports in under 5s.</li></ul><div class="stack"><span class="tag">React</span><span class="tag">Node.js</span><span class="tag">Athena</span><span class="tag">Glue</span></div></div>
 <div class="proj"><div class="ph"><h4>Firmware delivery pipeline</h4></div><p class="po">Let embedded teams ship firmware without a backend engineer.</p><ul><li>MQTT dashboard and CI/CD pipeline shipping MCU/BLE firmware straight to production.</li></ul><div class="stack"><span class="tag">MQTT</span><span class="tag">CI/CD</span></div></div>
-<div class="proj"><div class="ph"><h4>Notification service</h4></div><p class="po">Automated rider reminders.</p><ul><li>Kafka-driven service on Firebase Cloud Messaging with service-due reminders.</li></ul><div class="stack"><span class="tag">Kafka</span><span class="tag">FCM</span></div></div>
+<div class="proj"><div class="ph"><h4>Notification service</h4> <a class="walk" href="/projects/fcm-notifications">▶ Walkthrough</a></div><p class="po">Automated rider reminders.</p><ul><li>Kafka-driven service on Firebase Cloud Messaging with service-due reminders.</li></ul><div class="stack"><span class="tag">Kafka</span><span class="tag">FCM</span></div></div>
       </div>
     </article>
 
@@ -153,7 +206,7 @@
       <div>
         <h3>Software Engineer Intern</h3>
         <div class="org">Web3verse Academy</div>
-        <div class="proj"><div class="ph"><h4>tryweb3.tools &amp; web3verse.academy</h4></div><p class="po">Learning platforms for Web3 developers.</p><ul><li>Built <a href="https://tryweb3.tools/" target="_blank" rel="noopener">tryweb3.tools</a> and web3verse.academy with HLS video streaming, interactive transcripts and Firebase auth.</li></ul><div class="stack"><span class="tag">React</span><span class="tag">HLS</span><span class="tag">Firebase</span></div></div>
+        <div class="proj"><div class="ph"><h4>tryweb3.tools &amp; web3verse.academy</h4> <a class="walk" href="/projects/video-streaming">▶ Walkthrough</a></div><p class="po">Learning platforms for Web3 developers.</p><ul><li>Built <a href="https://tryweb3.tools/" target="_blank" rel="noopener">tryweb3.tools</a> and web3verse.academy with HLS video streaming, interactive transcripts and Firebase auth.</li></ul><div class="stack"><span class="tag">React</span><span class="tag">HLS</span><span class="tag">Firebase</span></div></div>
 
       </div>
     </article>
