@@ -1,0 +1,126 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Resume · Ashpreet Singh Anand</title>
+<meta name="description" content="Resume of Ashpreet Singh Anand: software engineer in applied AI, platform and infrastructure, and GTM engineering.">
+<link rel="icon" href="/favicon.svg">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600&family=JetBrains+Mono:wght@400;500;600&family=Space+Grotesk:wght@500;600&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="/styles.css">
+</head>
+<body>
+
+<header class="top">
+  <div class="wrap">
+    <a class="pill" href="/"><span class="dot"></span>Ashpreet<span class="hide-sm">&nbsp;Singh Anand</span></a>
+    <nav class="nav">
+      <button class="pill" data-theme-toggle aria-label="Toggle dark mode">◐</button>
+      <a class="pill dark" href="/resume.pdf" download="Ashpreet_Singh_Anand_Resume.pdf">Download PDF</a>
+    </nav>
+  </div>
+</header>
+
+<main>
+  <article class="resume">
+    <a class="pill back" href="/">← Back</a>
+    <h1>Ashpreet Singh Anand</h1>
+    <div class="sub">Software Engineer — Applied AI · Platform &amp; Infrastructure · GTM Engineering</div>
+    <div class="links">
+      <a href="mailto:ashpreetwork@gmail.com">ashpreetwork@gmail.com</a>
+      <span>India (remote, async-friendly)</span>
+      <a href="https://www.linkedin.com/in/ashpreet-singh-anand/">linkedin.com/in/ashpreet-singh-anand</a>
+      <a href="https://github.com/ashpreetsinghanand">github.com/ashpreetsinghanand</a>
+    </div>
+
+    <section>
+      <div class="sec-head"><h2>Summary</h2><span class="rule"></span></div>
+      <p>Full-stack engineer with 3+ years of startup experience. At Zero (AI career-readiness platform) I joined as a software engineer building applied-AI and voice/video agent systems, have owned infrastructure since Jan 2026 and GTM engineering since Sept 2026. I ship across LLM backends, Electron/React apps, AWS release pipelines, Postgres security and growth tooling. 1st place at the Lingo.dev Hackathon; npm packages with 2.7k+ downloads.</p>
+    </section>
+
+    <section>
+      <div class="sec-head"><h2>Experience</h2><span class="rule"></span></div>
+
+      <div class="job">
+        <div class="row"><h3>Software Engineer — Zero</h3><span class="when">May 2025 – Present · Remote</span></div>
+        <div class="org">AI career-readiness platform: learners practice simulated job scenarios with AI coworkers over voice and video, get evaluated and are matched to jobs.</div>
+
+        <h4>Applied AI &amp; agents</h4>
+        <ul>
+          <li>Built real-time multi-agent <b>voice/video</b> flows (presentation evaluator, Q&amp;A, co-working partner) on <b>LiveKit Agents</b> + FastAPI; self-hosted Whisper STT, Kokoro TTS and Qwen + LiteLLM.</li>
+          <li>Root-caused <b>AWS Bedrock</b> region misrouting; added 5xx retries, per-feature model routing, Bedrock <b>prompt caching</b> across orchestration and per-run <b>LLM cost attribution</b>.</li>
+          <li>Built an <b>OAuth-secured MCP server</b> for ops data and a Claude-powered agent that triages auto-detected bugs and opens PRs; Temporal kill switches for 14 workflow types.</li>
+        </ul>
+
+        <h4>Infrastructure, DevSecOps &amp; release · owner since Jan 2026</h4>
+        <ul>
+          <li>Built staging (DB migration repo, Temporal on AWS RDS) and helped stand up production (Apr 2026); run a 4-ring pipeline (dev1 → dev → staging → prod) across <b>3 AWS regions</b> on ECS Fargate, CodeBuild and Jenkins.</li>
+          <li>Cut dev → prod CI/CD to <b>under 10 minutes</b>, desktop promotion to under 2 minutes and Mac builds to 7 minutes (arm64); removed ~647 CI minutes/month of duplicate scans.</li>
+          <li>Shipped <b>semantic versioning across 12 repos</b> and a release system: code freeze, build-once image promotion, one-click and Slack /rollback, OTA delta and downgrade updates.</li>
+          <li>Closed authorization gaps on <b>all backend endpoints</b> and LiveKit rooms; API Gateway with WAF, caching and rate limits; Semgrep/Trivy SAST in every repo; DB security issues <b>10 → 3</b>, RLS issues 56 → 0.</li>
+        </ul>
+
+        <h4>Platform &amp; desktop</h4>
+        <ul>
+          <li><b>Electron + React</b> app: unit-test CI 728s → 167s, memory 225MB → 38MB, dist 220MB → 149MB, OTA stalls 60s → 20s; macOS notarization and iOS/Android releases.</li>
+          <li>Ops platform (Node/TypeScript + React): cross-environment data sync with backup/undo and release management; fixed a sync bug blocking 1,064 trainings.</li>
+        </ul>
+
+        <h4>GTM engineering · owner since Sept 2026</h4>
+        <ul>
+          <li>Grew the CRM to <b>537K leads with email in ~5 weeks</b> — 210K in one week against a 150K goal — at ~$0.014 per lead.</li>
+          <li>Built the lead engine (16.3K companies, 11.6K universities, 53K recruiters) with enrichment and fit scoring, plus campaign tooling with funnel analytics and do-not-contact controls.</li>
+        </ul>
+      </div>
+
+      <div class="job">
+        <div class="row"><h3>SDE-1 — EMotorad</h3><span class="when">Apr 2024 – Apr 2025 · Bengaluru</span></div>
+        <div class="org">Full-time SDE-1 (Oct 2024 – Apr 2025), promoted from Full Stack Developer Intern (Apr – Oct 2024).</div>
+        <ul>
+          <li>Built analytics dashboards on <b>AWS Athena + Glue</b> with WebSocket live updates, rendering up to 1M data points with 1-second zoom and Excel exports in under 5s.</li>
+          <li>Built an MQTT dashboard and CI/CD pipeline letting embedded teams ship MCU/BLE firmware to production; built a Kafka-driven FCM notification service.</li>
+          <li>Built internal dashboards for analytics, operations and moderation (React, Node.js, Express, MongoDB, Next.js).</li>
+        </ul>
+      </div>
+
+      <div class="job">
+        <div class="row"><h3>Full-stack Developer Intern — Maven Foundation</h3><span class="when">Sept 2023 – Mar 2024</span></div>
+        <ul><li>Built Queue Protocol ticketing from scratch (Next.js, Prisma/MySQL, NextAuth, Redux) with ERC-6551 token-bound accounts and NFT tickets.</li></ul>
+      </div>
+
+      <div class="job">
+        <div class="row"><h3>Software Engineer Intern — Web3verse Academy</h3><span class="when">Mar 2023 – Aug 2023</span></div>
+        <ul><li>Built tryweb3.tools and web3verse.academy with HLS video streaming, interactive transcripts and Firebase auth.</li></ul>
+      </div>
+    </section>
+
+    <section>
+      <div class="sec-head"><h2>Projects &amp; awards</h2><span class="rule"></span></div>
+      <ul>
+        <li><b>Lingo Guardian</b> — <b>1st place, Lingo.dev Hackathon (Feb 2026)</b>. i18n layout testing toolkit: CI CLI, React reporter, Electron sidecar and GitHub Action. 2.3k+ npm downloads.</li>
+        <li><b>SpriteStack</b> — one-command TestOps toolkit for TestSprite MCP (functional, load and bulk-prompt testing). 400+ npm downloads.</li>
+        <li>Tezos BuilderCamp — among overall toppers · TA, Harkirat Singh Cohort 1 · 150+ LeetCode problems.</li>
+      </ul>
+    </section>
+
+    <section>
+      <div class="sec-head"><h2>Skills</h2><span class="rule"></span></div>
+      <dl class="stack">
+        <dt>AI / LLM</dt><dd>AWS Bedrock, Claude, LiveKit Agents, LangChain, LiteLLM, Whisper, Deepgram, ElevenLabs, MCP, prompt caching</dd>
+        <dt>Product</dt><dd>TypeScript, Python, React, Next.js, Electron, React Native, Node.js, Express, FastAPI, Temporal</dd>
+        <dt>Infra</dt><dd>AWS (ECS Fargate, CodeBuild, API Gateway, CloudFront, RDS, Athena), Docker, Jenkins, GitHub Actions, Sentry</dd>
+        <dt>Data</dt><dd>PostgreSQL/Supabase (RLS, query tuning), Redis, Kafka, MongoDB, MySQL</dd>
+      </dl>
+    </section>
+
+    <section>
+      <div class="sec-head"><h2>Education</h2><span class="rule"></span></div>
+      <p><b>B.Tech, Information Technology</b> — Bharati Vidyapeeth's College of Engineering, New Delhi (2019 – 2023)</p>
+    </section>
+  </article>
+</main>
+<script src="/main.js" defer></script>
+</body>
+</html>

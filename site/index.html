@@ -1,0 +1,201 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Ashpreet Singh Anand — Software Engineer, Applied AI &amp; Platform</title>
+<meta name="description" content="Software engineer building AI products end to end: voice/video AI agents, AWS infrastructure and release engineering, and GTM tooling. Open to remote roles.">
+<meta property="og:title" content="Ashpreet Singh Anand — Software Engineer">
+<meta property="og:description" content="Applied AI · Platform & Infra · GTM Engineering. Open to remote roles.">
+<meta property="og:image" content="https://ashpreet.vercel.app/ashpreet.jpg">
+<link rel="icon" href="/favicon.svg">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600&family=JetBrains+Mono:wght@400;500;600&family=Space+Grotesk:wght@500;600&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="/styles.css">
+<style>
+  .me { display: flex; align-items: center; gap: 14px; margin-bottom: 26px; }
+  .me img { width: 56px; height: 56px; border-radius: 50%; object-fit: cover; border: 2px solid var(--card); box-shadow: var(--shadow); }
+  .me .label { display: block; }
+  .open { color: var(--green); }
+</style>
+</head>
+<body>
+
+<header class="top">
+  <div class="wrap">
+    <a class="pill" href="/"><span class="dot"></span>Ashpreet<span class="hide-sm">&nbsp;Singh Anand</span></a>
+    <nav class="nav">
+      <a class="pill hide-sm" href="#work">Work</a>
+      <a class="pill hide-sm" href="#projects">Projects</a>
+      <button class="pill" data-theme-toggle aria-label="Toggle dark mode">◐</button>
+      <a class="pill dark" href="/resume">Resume</a>
+    </nav>
+  </div>
+</header>
+
+<main class="wrap">
+  <div class="hero">
+    <div class="reveal">
+      <div class="me">
+        <img src="/ashpreet.jpg" alt="Ashpreet Singh Anand" width="56" height="56">
+        <div><span class="label">Software Engineer @ Zero</span><span class="label open">● Open to remote roles</span></div>
+      </div>
+      <h1>I build AI products <span class="g">end to end.</span></h1>
+      <p class="lede">From the LLM call, to the AWS cluster it runs on, to the funnel that brings users in. I joined <a href="https://zero.university" target="_blank" rel="noopener">Zero</a> as a software engineer in May 2025, took over infrastructure in Jan 2026 and GTM engineering in Sept 2026.</p>
+      <p class="label">A few highlights</p>
+      <p class="highlights">
+        <b>Real-time voice &amp; video AI agents on LiveKit.</b> Cut dev → prod deploys to <b>under 10 minutes</b>.
+        <b>Semantic versioning across 12 repos</b> with one-click rollback. Locked down <b>every backend endpoint</b>.
+        Grew the CRM to <b>537K leads in ~5 weeks</b>. <b>1st place at the Lingo.dev Hackathon.</b>
+      </p>
+      <div class="cta">
+        <a class="btn" href="#work">See the work ↓</a>
+        <a class="btn ghost" href="/resume.pdf" download="Ashpreet_Singh_Anand_Resume.pdf">Download resume</a>
+      </div>
+      <p class="where">Based in India · Remote, async-friendly, overlaps US &amp; EU hours</p>
+    </div>
+
+    <div class="pipe reveal" aria-label="Animated example of a release moving through dev1, dev, staging and prod">
+      <div class="pipe-head"><span class="label">Release pipeline I run</span><span class="status">● live</span></div>
+      <div class="rings">
+        <span class="packet" aria-hidden="true"></span>
+        <div class="ring"><i>01</i>dev1</div>
+        <div class="ring"><i>02</i>dev</div>
+        <div class="ring"><i>03</i>staging</div>
+        <div class="ring"><i>04</i>prod</div>
+      </div>
+      <div class="log" aria-live="off"></div>
+      <div class="stats">
+        <div class="stat"><b>&lt;10m</b><span>dev → prod</span></div>
+        <div class="stat"><b>12</b><span>repos semver</span></div>
+        <div class="stat"><b>3</b><span>AWS regions</span></div>
+      </div>
+    </div>
+  </div>
+
+  <section class="reveal">
+    <div class="sec-head"><h2>What I do</h2><span class="rule"></span></div>
+    <div class="grid4">
+      <div class="card"><span class="num">01</span><h3>Applied AI &amp; agents</h3><p>Real-time multi-agent voice/video flows, self-hosted STT/TTS/LLMs, Bedrock prompt caching and per-run LLM cost tracking.</p></div>
+      <div class="card"><span class="num">02</span><h3>Infra &amp; DevSecOps</h3><p>ECS Fargate across 3 AWS regions, a 4-ring release pipeline, API Gateway + WAF, SAST in every repo, database hardening.</p></div>
+      <div class="card"><span class="num">03</span><h3>Full-stack product</h3><p>Electron + React desktop app, Node/TypeScript ops platform, Temporal workflows and an OAuth-secured MCP server.</p></div>
+      <div class="card"><span class="num">04</span><h3>GTM engineering</h3><p>A lead engine with enrichment and fit scoring, plus campaign tooling with funnel analytics, for a North American launch.</p></div>
+    </div>
+  </section>
+
+  <section id="work" class="reveal">
+    <div class="sec-head"><h2>Experience</h2><span class="rule"></span></div>
+
+    <article class="job">
+      <div class="when">May 2025 – Present<br>Remote</div>
+      <div>
+        <h3>Software Engineer</h3>
+        <div class="org">Zero · AI career-readiness platform where learners practice real job scenarios with AI coworkers</div>
+        <div class="tracks"><span class="tag g">Applied AI · May 2025</span><span class="tag g">Infra owner · Jan 2026</span><span class="tag g">GTM engineering · Sept 2026</span></div>
+        <ul>
+          <li>Built real-time multi-agent <b>voice/video AI flows</b> (presentation evaluator, Q&amp;A, co-working partner) on LiveKit Agents + FastAPI; self-hosted Whisper STT, Kokoro TTS and Qwen + LiteLLM.</li>
+          <li>Cut dev → prod CI/CD to <b>under 10 minutes</b>, desktop promotion to under 2 minutes and Mac builds to 7 minutes, on a 4-ring pipeline across <b>3 AWS regions</b>.</li>
+          <li>Shipped <b>semantic versioning across 12 repos</b> and a release system: code freeze, build-once image promotion, one-click and Slack /rollback, OTA delta and downgrade updates.</li>
+          <li>Closed authorization gaps on <b>all backend endpoints</b>; added API Gateway with WAF and rate limits, Semgrep/Trivy in every repo, and cut database security issues <b>10 → 3</b>.</li>
+          <li>Grew the CRM to <b>537K leads with email in ~5 weeks</b> (210K in one week against a 150K goal) at ~$0.014 per lead.</li>
+        </ul>
+        <details class="more">
+          <summary>+ more from Zero</summary>
+          <ul>
+            <li>First month as infra owner: built the staging environment with a dedicated DB migration repo, moved Temporal onto AWS RDS and fixed slow Mac builds with arm64.</li>
+            <li>Root-caused an AWS Bedrock region misrouting; added 5xx retries, per-feature model routing, prompt caching and per-run LLM cost attribution.</li>
+            <li>Electron app: unit-test CI 728s → 167s, memory 225MB → 38MB, dist 220MB → 149MB, macOS notarization and iOS/Android releases.</li>
+            <li>Removed ~647 CI minutes/month of duplicate scans, moved 12+ repos to CodeBuild, auto-merge on green (15 repos) and a Dependabot safety gate (18 repos).</li>
+            <li>Built an OAuth-secured MCP server for ops data and a Claude-powered agent that triages bugs and opens PRs; Temporal kill switches for 14 workflow types.</li>
+          </ul>
+        </details>
+      </div>
+    </article>
+
+    <article class="job">
+      <div class="when">Apr 2024 – Apr 2025<br>Bengaluru</div>
+      <div>
+        <h3>SDE-1</h3>
+        <div class="org">EMotorad · promoted from Full Stack Developer Intern (Oct 2024)</div>
+        <ul>
+          <li>Built analytics dashboards on <b>AWS Athena + Glue</b> with WebSocket live updates, rendering up to <b>1M data points</b> with 1-second zoom and Excel exports in under 5s.</li>
+          <li>Built an MQTT dashboard and CI/CD pipeline that let embedded teams ship MCU/BLE firmware straight to production.</li>
+          <li>Built a Kafka-driven notification service on Firebase Cloud Messaging with automated service-due reminders.</li>
+        </ul>
+      </div>
+    </article>
+
+    <article class="job">
+      <div class="when">Sept 2023 – Mar 2024</div>
+      <div>
+        <h3>Full-stack Developer Intern</h3>
+        <div class="org">Maven Foundation</div>
+        <ul><li>Built the <a href="https://www.queueprotocol.com/" target="_blank" rel="noopener">Queue Protocol</a> ticketing platform from scratch (Next.js, Prisma, MySQL) with ERC-6551 token-bound accounts and NFT tickets.</li></ul>
+      </div>
+    </article>
+
+    <article class="job">
+      <div class="when">Mar 2023 – Aug 2023</div>
+      <div>
+        <h3>Software Engineer Intern</h3>
+        <div class="org">Web3verse Academy</div>
+        <ul><li>Built <a href="https://tryweb3.tools/" target="_blank" rel="noopener">tryweb3.tools</a> and web3verse.academy with HLS video streaming, interactive transcripts and Firebase auth.</li></ul>
+      </div>
+    </article>
+  </section>
+
+  <section id="projects" class="reveal">
+    <div class="sec-head"><h2>Projects &amp; open source</h2><span class="rule"></span></div>
+    <div class="grid2">
+      <a class="card proj" href="https://github.com/ashpreetsinghanand/lingo-guardian" target="_blank" rel="noopener">
+        <div class="meta"><span class="badge">🏆 1st place · Lingo.dev Hackathon</span><span>2.3k+ npm downloads</span></div>
+        <h3>Lingo Guardian</h3>
+        <p>Catches i18n layout bugs before production: a CI CLI that fails the build on text overflow, a React visual reporter, an Electron live-preview sidecar and a GitHub Action that posts before/after screenshots on every PR.</p>
+      </a>
+      <a class="card proj" href="https://www.npmjs.com/package/spritestack" target="_blank" rel="noopener">
+        <div class="meta"><span class="badge">npm package</span><span>400+ downloads</span></div>
+        <h3>SpriteStack</h3>
+        <p>One-command TestOps toolkit for TestSprite MCP: functional, load and bulk-prompt testing from a single CLI.</p>
+      </a>
+      <a class="card proj" href="https://formbuilder99.vercel.app/" target="_blank" rel="noopener">
+        <div class="meta"><span class="badge">web app</span><span>Next.js · Prisma · Postgres</span></div>
+        <h3>FormBuilder</h3>
+        <p>Drag-and-drop form builder with sharing and response analytics, with Clerk auth.</p>
+      </a>
+      <a class="card proj" href="https://github.com/ashpreetsinghanand" target="_blank" rel="noopener">
+        <div class="meta"><span class="badge">more on GitHub</span><span>→</span></div>
+        <h3>Everything else</h3>
+        <p>Real-time file processing, scaling WebSockets, smart contracts and dapps from the Tezos BuilderCamp, where I finished among the overall toppers.</p>
+      </a>
+    </div>
+  </section>
+
+  <section class="reveal">
+    <div class="sec-head"><h2>Stack</h2><span class="rule"></span></div>
+    <dl class="stack">
+      <dt>AI / LLM</dt><dd><span class="tag">AWS Bedrock</span><span class="tag">Claude</span><span class="tag">LiveKit Agents</span><span class="tag">LangChain</span><span class="tag">LiteLLM</span><span class="tag">Whisper</span><span class="tag">MCP</span><span class="tag">Deepgram</span><span class="tag">ElevenLabs</span></dd>
+      <dt>Languages</dt><dd><span class="tag">TypeScript</span><span class="tag">Python</span><span class="tag">JavaScript</span><span class="tag">SQL</span><span class="tag">Solidity</span></dd>
+      <dt>Product</dt><dd><span class="tag">React</span><span class="tag">Next.js</span><span class="tag">Electron</span><span class="tag">React Native</span><span class="tag">Node.js</span><span class="tag">FastAPI</span><span class="tag">Temporal</span></dd>
+      <dt>Infra</dt><dd><span class="tag">AWS ECS Fargate</span><span class="tag">CodeBuild</span><span class="tag">API Gateway + WAF</span><span class="tag">Docker</span><span class="tag">Jenkins</span><span class="tag">GitHub Actions</span><span class="tag">Sentry</span></dd>
+      <dt>Data</dt><dd><span class="tag">PostgreSQL / Supabase</span><span class="tag">Redis</span><span class="tag">Kafka</span><span class="tag">MongoDB</span><span class="tag">Athena</span></dd>
+    </dl>
+  </section>
+
+  <section class="contact reveal">
+    <p class="label">Get in touch</p>
+    <h2>Looking for my next remote role.</h2>
+    <p>AI engineering, platform / infra or full-stack. If you're building something ambitious, I'd love to talk.</p>
+    <div class="cta">
+      <a class="btn" href="mailto:ashpreetwork@gmail.com">ashpreetwork@gmail.com</a>
+      <a class="btn ghost" href="https://www.linkedin.com/in/ashpreet-singh-anand/" target="_blank" rel="noopener">LinkedIn</a>
+      <a class="btn ghost" href="https://github.com/ashpreetsinghanand" target="_blank" rel="noopener">GitHub</a>
+      <a class="btn ghost" href="https://twitter.com/Ashpreet72112" target="_blank" rel="noopener">X</a>
+    </div>
+  </section>
+</main>
+
+<footer><div class="wrap"><span>© 2026 Ashpreet Singh Anand</span><span>B.Tech IT · Bharati Vidyapeeth's College of Engineering, New Delhi</span></div></footer>
+<script src="/main.js" defer></script>
+</body>
+</html>
