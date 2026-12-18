@@ -28,8 +28,22 @@
 .av .say.on { opacity: 1; }
 .av.flip img { scale: -1 1; }
 @keyframes bob { 50% { translate: 0 -8px; } }
-.av.wave img { animation: bob 2.6s ease-in-out infinite, hello .45s ease-in-out 4 alternate; }
-@keyframes hello { from { rotate: -4deg; } to { rotate: 5deg; } }
+/* run: quick hops leaning into the move; land: squash; yay: excited double jump, the second with a spin */
+.av.run img { animation: run .24s ease-in-out infinite alternate; }
+@keyframes run { from { translate: 0 0; rotate: -3deg; transform: scaleY(.94); } to { translate: 0 -24px; rotate: 7deg; transform: scaleY(1.03); } }
+.av.land img { animation: land .3s ease-out, bob 2.6s ease-in-out .3s infinite; }
+@keyframes land { 40% { transform: scale(1.08, .86); } }
+.av.yay img { transform-origin: 50% 55%; animation: yay 1.1s cubic-bezier(.3,.7,.4,1), bob 2.6s ease-in-out 1.1s infinite; }
+@keyframes yay {
+  0% { translate: 0 0; rotate: 0deg; transform: scale(1.08, .86); }
+  20% { translate: 0 -34px; transform: scale(.95, 1.06); }
+  38% { translate: 0 0; rotate: 0deg; transform: scale(1.08, .86); }
+  62% { translate: 0 -46px; transform: none; }
+  82% { translate: 0 0; rotate: 360deg; transform: scale(1.06, .9); }
+  100% { translate: 0 0; rotate: 360deg; transform: none; }
+}
+.av .spark { position: absolute; left: 50%; top: 20%; font-style: normal; font-size: 18px; pointer-events: none; animation: spark .9s ease-out forwards; }
+@keyframes spark { from { translate: -50% 0; scale: .4; opacity: 1; } to { translate: calc(-50% + var(--dx)) var(--dy); scale: 1.2; opacity: 0; } }
 /* object open animations (hover, focus, or when the avatar arrives) */
 .obj [data-o] { transform-box: fill-box; transition: transform .6s cubic-bezier(.2,.9,.3,1.2), opacity .4s, fill .3s; }
 .obj .lid { transform-origin: 0% 100%; }

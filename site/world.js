@@ -23,10 +23,29 @@
   // place the avatar relative to the world box
   let cur = { x: 0, y: 0 };
   const box = () => world.getBoundingClientRect();
-  const moveTo = (x, y, instant) => {
+  // travel = hop-running; `then` fires on landing and is dropped if he's sent somewhere else first
+  let landT;
+  const moveTo = (x, y, instant, then) => {
+    clearTimeout(landT);
+    const far = Math.hypot(x - cur.x, y - cur.y) > 20;
     av.classList.toggle('flip', x < cur.x - 4);
     if (instant) { av.style.transition = 'none'; requestAnimationFrame(() => (av.style.transition = '')); }
     av.style.transform = `translate(${x}px, ${y}px)`; cur = { x, y };
+    if (instant || still || !far) return then && then();
+    act('run');
+    landT = setTimeout(() => { act('land'); then && then(); }, 1100);
+  };
+  // one body action at a time: run, land, yay (excited double jump with a spin)
+  const act = a => { av.classList.remove('run', 'land', 'yay'); void av.offsetWidth; av.classList.add(a); };
+  const yay = () => {
+    act('yay');
+    if (still) return;
+    for (let i = 0; i < 7; i++) {
+      const s = document.createElement('i'), ang = -Math.PI * (0.1 + 0.8 * i / 6);
+      s.className = 'spark'; s.textContent = ['✨', '🎉', '⭐', '💫'][i % 4];
+      s.style.setProperty('--dx', `${Math.cos(ang) * 70}px`); s.style.setProperty('--dy', `${Math.sin(ang) * 70}px`);
+      av.appendChild(s); setTimeout(() => s.remove(), 900);
+    }
   };
   const rest = () => {
     const w = box(), r = hi.getBoundingClientRect(), aw = av.offsetWidth, ah = av.offsetHeight;
@@ -38,34 +57,45 @@
     const x = s.right - w.left - aw * 0.2, y = s.top - w.top - av.offsetHeight * 0.15;
     return { x: Math.min(Math.max(0, x), w.width - aw), y }; };
   const talk = (text, ms = 1800) => { say.textContent = text; say.classList.add('on'); clearTimeout(talk.t); talk.t = setTimeout(() => say.classList.remove('on'), ms); };
-  const wave = () => { av.classList.remove('wave'); void av.offsetWidth; av.classList.add('wave'); };
   const keyOf = o => o.dataset.cat || o.dataset.k;
+  const MUSIC = { platform: 'release-pipeline', ai: 'ai-coworkers', cost: 'cost-cutting', stream: 'video-streaming', gtm: 'gtm-lead-engine' };
+  const music = k => window.setMusic && window.setMusic(MUSIC[k] || 'home');
 
-  let busy = false, openT;
+  let busy = false, atHome = false, backT;
   function visit(o, fromUser) {
-    const t = near(o); moveTo(t.x, t.y, still);
-    clearTimeout(openT);
+    atHome = false;
     objs.forEach(x => x !== o && x.classList.remove('open'));
-    openT = setTimeout(() => { o.classList.add('open'); talk(HELLO[keyOf(o)] || 'Open me!'); if (!fromUser) setTimeout(() => o.classList.remove('open'), 2200); }, still ? 0 : 900);
+    const t = near(o);
+    moveTo(t.x, t.y, still, () => {
+      yay(); music(keyOf(o)); o.classList.add('open'); talk(HELLO[keyOf(o)] || 'Open me!');
+      if (!fromUser) setTimeout(() => o.classList.remove('open'), 2200);
+    });
   }
-  function home() { clearTimeout(openT); objs.forEach(x => x.classList.remove('open')); const r = rest(); moveTo(r.x, r.y); }
+  function home() {
+    objs.forEach(x => x.classList.remove('open'));
+    if (atHome) return;
+    const r = rest(); moveTo(r.x, r.y, false, () => { atHome = true; music('home'); });
+  }
 
   // entrance: objects pop in, the avatar flies in from the right and waves
   requestAnimationFrame(() => {
     world.classList.add('go');
     const r = rest();
     moveTo(box().width + 40, r.y - 120, true);
-    setTimeout(() => { moveTo(r.x, r.y); setTimeout(() => { wave(); talk("Hi! I'm Ashpreet 👋", 2600); }, still ? 0 : 1100); }, still ? 0 : 700);
+    setTimeout(() => moveTo(r.x, r.y, false, () => { atHome = true; yay(); talk("Hi! I'm Ashpreet 👋", 2600); }), still ? 0 : 700);
   });
 
   objs.forEach(o => {
     o.addEventListener('mouseenter', () => { busy = true; visit(o, true); });
     o.addEventListener('focus', () => { busy = true; visit(o, true); });
-    o.addEventListener('mouseleave', () => { busy = false; o.classList.remove('open'); });
-    o.addEventListener('blur', () => { busy = false; o.classList.remove('open'); });
+    o.addEventListener('mouseleave', () => leave(o));
+    o.addEventListener('blur', () => leave(o));
   });
+  // leaving an object sends him running back; hovering the intro card makes him jump for joy
+  function leave(o) { busy = false; o.classList.remove('open'); clearTimeout(backT); backT = setTimeout(() => !busy && home(), 500); }
+  hi.addEventListener('mouseenter', () => { if (atHome && !busy) { yay(); talk("That's me! 🙌"); } });
   world.addEventListener('mouseleave', () => setTimeout(() => !busy && home(), 400));
-  addEventListener('resize', () => !busy && home());
+  addEventListener('resize', () => { if (!busy) { atHome = false; home(); } });
 
   // idle: every few seconds the avatar opens something by itself
   if (!still) {
