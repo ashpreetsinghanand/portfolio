@@ -23,10 +23,27 @@
   // place the avatar relative to the world box
   let cur = { x: 0, y: 0 };
   const box = () => world.getBoundingClientRect();
-  const moveTo = (x, y, instant) => {
+  // poses: '' (arm down), 'wave', 'point', 'run'
+  const pose = p => {
+    av.classList.remove('wave', 'point', 'run');
+    if (p) { void av.offsetWidth; av.classList.add(p); }
+    clearTimeout(pose.t);
+    if (p === 'wave') pose.t = setTimeout(() => pose(''), 2600);
+  };
+  // travel hops and runs; `then` fires on arrival (and is dropped if he's sent somewhere else first)
+  let arriveT;
+  const moveTo = (x, y, instant, then) => {
+    clearTimeout(arriveT);
+    const far = Math.hypot(x - cur.x, y - cur.y) > 20;
     av.classList.toggle('flip', x < cur.x - 4);
     if (instant) { av.style.transition = 'none'; requestAnimationFrame(() => (av.style.transition = '')); }
     av.style.transform = `translate(${x}px, ${y}px)`; cur = { x, y };
+    if (instant || still || !far) return then && then();
+    pose('run');
+    arriveT = setTimeout(() => {
+      pose(''); av.classList.add('land'); setTimeout(() => av.classList.remove('land'), 400);
+      then && then();
+    }, 1100);
   };
   const rest = () => {
     const w = box(), r = hi.getBoundingClientRect(), aw = av.offsetWidth, ah = av.offsetHeight;
@@ -38,34 +55,44 @@
     const x = s.right - w.left - aw * 0.2, y = s.top - w.top - av.offsetHeight * 0.15;
     return { x: Math.min(Math.max(0, x), w.width - aw), y }; };
   const talk = (text, ms = 1800) => { say.textContent = text; say.classList.add('on'); clearTimeout(talk.t); talk.t = setTimeout(() => say.classList.remove('on'), ms); };
-  const wave = () => { av.classList.remove('wave'); void av.offsetWidth; av.classList.add('wave'); };
   const keyOf = o => o.dataset.cat || o.dataset.k;
 
-  let busy = false, openT;
+  let busy = false, atHome = false, backT;
   function visit(o, fromUser) {
-    const t = near(o); moveTo(t.x, t.y, still);
-    clearTimeout(openT);
+    atHome = false;
     objs.forEach(x => x !== o && x.classList.remove('open'));
-    openT = setTimeout(() => { o.classList.add('open'); talk(HELLO[keyOf(o)] || 'Open me!'); if (!fromUser) setTimeout(() => o.classList.remove('open'), 2200); }, still ? 0 : 900);
+    const t = near(o);
+    moveTo(t.x, t.y, still, () => {
+      av.classList.remove('flip'); pose('point'); // turn to the object and point at it
+      o.classList.add('open'); talk(HELLO[keyOf(o)] || 'Open me!');
+      if (!fromUser) setTimeout(() => o.classList.remove('open'), 2200);
+    });
   }
-  function home() { clearTimeout(openT); objs.forEach(x => x.classList.remove('open')); const r = rest(); moveTo(r.x, r.y); }
+  function home() {
+    objs.forEach(x => x.classList.remove('open'));
+    if (atHome) return;
+    const r = rest(); moveTo(r.x, r.y, false, () => { atHome = true; pose(''); });
+  }
 
-  // entrance: objects pop in, the avatar flies in from the right and waves
+  // entrance: objects pop in, the avatar runs in from the right and waves
   requestAnimationFrame(() => {
     world.classList.add('go');
     const r = rest();
     moveTo(box().width + 40, r.y - 120, true);
-    setTimeout(() => { moveTo(r.x, r.y); setTimeout(() => { wave(); talk("Hi! I'm Ashpreet 👋", 2600); }, still ? 0 : 1100); }, still ? 0 : 700);
+    setTimeout(() => moveTo(r.x, r.y, false, () => { atHome = true; pose('wave'); talk("Hi! I'm Ashpreet 👋", 2600); }), still ? 0 : 700);
   });
 
+  // hovering the intro card gets a wave; leaving an object sends him back
+  hi.addEventListener('mouseenter', () => atHome && !busy && (pose('wave'), talk("That's me 👋")));
+  const leave = o => { busy = false; o.classList.remove('open'); clearTimeout(backT); backT = setTimeout(() => !busy && home(), 500); };
   objs.forEach(o => {
     o.addEventListener('mouseenter', () => { busy = true; visit(o, true); });
     o.addEventListener('focus', () => { busy = true; visit(o, true); });
-    o.addEventListener('mouseleave', () => { busy = false; o.classList.remove('open'); });
-    o.addEventListener('blur', () => { busy = false; o.classList.remove('open'); });
+    o.addEventListener('mouseleave', () => leave(o));
+    o.addEventListener('blur', () => leave(o));
   });
   world.addEventListener('mouseleave', () => setTimeout(() => !busy && home(), 400));
-  addEventListener('resize', () => !busy && home());
+  addEventListener('resize', () => { if (!busy) { atHome = false; home(); } });
 
   // idle: every few seconds the avatar opens something by itself
   if (!still) {
