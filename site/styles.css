@@ -171,13 +171,13 @@ footer .wrap { display: flex; justify-content: space-between; gap: 12px; flex-wr
 
 /* wins */
 .wins-lede { color: var(--ink-2); margin: -4px 0 18px; max-width: 70ch; }
-.wins { display: grid; grid-template-columns: repeat(4, 1fr); gap: 14px; }
-@media (max-width: 1000px) { .wins { grid-template-columns: repeat(2, 1fr); } }
+.wins { display: grid; grid-template-columns: repeat(4, minmax(0, 1fr)); gap: 14px; }
+@media (max-width: 1000px) { .wins { grid-template-columns: repeat(2, minmax(0, 1fr)); } }
 @media (max-width: 520px) { .wins { grid-template-columns: 1fr; } }
 .win { background: var(--card); border: 1px solid var(--line); border-radius: 14px; padding: 18px; box-shadow: var(--shadow); transition: border-color .2s, transform .2s; }
 .win:hover { border-color: var(--green); transform: translateY(-2px); }
 .wa { font: 11px var(--mono); letter-spacing: .12em; text-transform: uppercase; color: var(--blue); }
-.wb { font: 600 26px/1.2 var(--display); margin: 8px 0 10px; white-space: nowrap; }
+.wb { font: 600 26px/1.2 var(--display); margin: 8px 0 10px; }
 .wb s { color: var(--ink-3); text-decoration-thickness: 2px; font-weight: 500; }
 .wb b { color: var(--green); }
 .wb small { font: 12px var(--mono); color: var(--ink-3); }
@@ -241,3 +241,4 @@ footer .wrap { display: flex; justify-content: space-between; gap: 12px; flex-wr
   .resume { box-shadow: none; border: 0; margin: 0; padding: 0; }
   .proj { break-inside: avoid; }
 }
+.show:last-child:nth-child(even) { grid-column: 1 / -1; }
