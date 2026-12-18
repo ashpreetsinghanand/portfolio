@@ -15,7 +15,7 @@
     stream: ['Backend & streaming', 'Event pipelines and video at EMotorad and Web3verse.', [
       ['video-streaming', 'Course video streaming', 'HLS + MPEG-DASH adaptive bitrate in an interactive Video.js player with a synced transcript.'],
       ['fcm-notifications', 'Rider notification service', 'Kafka events to FCM pushes with custom sounds for every EMotorad rider.']]],
-    gtm: ['GTM data', 'The lead engine behind a North American launch.', [
+    gtm: ['GTM data', 'A lead engine with leads from 150+ countries.', [
       ['gtm-lead-engine', 'GTM lead engine', 'A 2.1M-lead database and 279K accounts, built from zero at ~$0.014 a lead.']]],
   };
   const HELLO = { platform: 'Ship it! 🚂', ai: 'Say hi to my agents', cost: 'Cheaper by the day 💸', stream: 'Press play ▶', gtm: '2.1M leads 🌎', stack: 'My toolbox 🧰', resume: 'Read my résumé', contact: "Let's talk ✉️" };

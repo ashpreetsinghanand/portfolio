@@ -1,4 +1,4 @@
-// GTM lead engine as a night map of North America: leads are stars that arrive from sources, merge, take colours, glow by fit, load into a CRM vault and get campaigns.
+// GTM lead engine as a night map: leads are stars that arrive from sources, merge, take colours, glow by fit, load into a CRM vault and get campaigns.
 window.SCENE = (() => {
   const NS = 'http://www.w3.org/2000/svg', MONO = 'JetBrains Mono, monospace', SANS = 'Space Grotesk, sans-serif';
   const el = (tag, a = {}, parent) => { const n = document.createElementNS(NS, tag); for (const k in a) n.setAttribute(k, a[k]); if (parent) parent.appendChild(n); return n; };
