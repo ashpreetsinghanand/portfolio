@@ -29,12 +29,13 @@
     av.style.transform = `translate(${x}px, ${y}px)`; cur = { x, y };
   };
   const rest = () => {
-    const w = box(), r = hi.getBoundingClientRect(), aw = av.offsetWidth;
-    const right = r.right - w.left + 8 + aw < w.width;
-    return right ? { x: r.right - w.left + 8, y: r.top - w.top - aw * 0.55 } : { x: r.right - w.left - aw - 70, y: r.top - w.top - aw * 1.15 }; // narrow screens: sit on the card's top edge
+    const w = box(), r = hi.getBoundingClientRect(), aw = av.offsetWidth, ah = av.offsetHeight;
+    const right = r.right + aw + 16 < innerWidth;
+    return right ? { x: r.right - w.left + 10, y: r.top - w.top + r.height / 2 - ah * 0.55 } // beside the card
+                 : { x: r.right - w.left - aw - 10, y: r.top - w.top + r.height - ah - 6 }; // narrow screens: inside the card's right edge
   };
   const near = o => { const w = box(), r = o.getBoundingClientRect(), s = o.querySelector('svg').getBoundingClientRect(), aw = av.offsetWidth;
-    const x = s.right - w.left - aw * 0.25, y = s.top - w.top - aw * 0.45;
+    const x = s.right - w.left - aw * 0.2, y = s.top - w.top - av.offsetHeight * 0.15;
     return { x: Math.min(Math.max(0, x), w.width - aw), y }; };
   const talk = (text, ms = 1800) => { say.textContent = text; say.classList.add('on'); clearTimeout(talk.t); talk.t = setTimeout(() => say.classList.remove('on'), ms); };
   const wave = () => { av.classList.remove('wave'); void av.offsetWidth; av.classList.add('wave'); };
