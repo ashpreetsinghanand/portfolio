@@ -64,8 +64,8 @@ a { color: inherit; }
 /* hero */
 .hero { padding: 72px 0 40px; display: grid; grid-template-columns: 1.25fr 1fr; gap: 48px; align-items: center; }
 @media (max-width: 860px) { .hero { grid-template-columns: 1fr; padding-top: 40px; } }
-.hero h1 { font: 600 clamp(36px, 6vw, 58px)/1.05 var(--display); letter-spacing: -.02em; margin: 0 0 20px; }
-.hero h1 .g { color: var(--green); }
+.hero h1, .hero .h1 { font: 600 clamp(36px, 6vw, 58px)/1.05 var(--display); letter-spacing: -.02em; margin: 0 0 20px; }
+.hero h1 .g, .hero .h1 .g { color: var(--green); }
 .lede { font-size: 18px; color: var(--ink-2); margin: 0 0 28px; max-width: 34em; }
 .lede a { color: var(--blue); text-decoration-thickness: 1px; text-underline-offset: 3px; }
 .highlights { font-size: 17px; line-height: 1.7; color: var(--ink-3); margin: 10px 0 28px; }

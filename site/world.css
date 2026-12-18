@@ -1,0 +1,96 @@
+/* Home "world": illustrated objects around an intro card, with an avatar that flies to the object you point at. */
+.world { position: relative; min-height: calc(100vh - 70px); padding: 30px 0 50px; display: grid; grid-template-rows: auto auto auto; gap: 8px; align-content: center; }
+.world { background: radial-gradient(60% 45% at 50% 50%, color-mix(in srgb, var(--green) 8%, transparent), transparent 70%); }
+.objs { display: grid; grid-template-columns: repeat(4, minmax(0, 1fr)); gap: 10px; }
+.obj { position: relative; display: flex; flex-direction: column; align-items: center; gap: 4px; padding: 8px 4px; border: 0; background: none; color: inherit; font: inherit; cursor: pointer; text-decoration: none; border-radius: 18px; }
+.obj svg { width: min(196px, 100%); height: auto; overflow: visible; filter: drop-shadow(0 14px 14px rgba(0,0,0,.14)); transition: transform .45s cubic-bezier(.2,.9,.3,1.3); }
+.obj .tagl { font: 600 15px "Space Grotesk", sans-serif; padding: 7px 14px; border-radius: 12px; background: var(--card); border: 1px solid var(--line); box-shadow: var(--shadow); white-space: nowrap; transition: color .2s, border-color .2s; }
+.objs.bottom .obj { flex-direction: column-reverse; }
+.obj:hover svg, .obj:focus-visible svg, .obj.open svg { transform: translateY(-8px) scale(1.06); }
+.obj:hover .tagl, .obj:focus-visible .tagl, .obj.open .tagl { color: var(--green); border-color: var(--green); }
+.obj:focus-visible { outline: 2px solid var(--green); outline-offset: 4px; }
+/* pop-in on load (only when JS runs, so the objects never stay hidden) */
+.js .obj { opacity: 0; transform: translateY(24px) scale(.9); }
+.js .world.go .obj { animation: pop .7s cubic-bezier(.2,.9,.3,1.25) forwards; animation-delay: calc(var(--i) * 90ms + 250ms); }
+@keyframes pop { to { opacity: 1; transform: none; } }
+.hi { margin: 14px auto; width: min(880px, 100%); display: grid; grid-template-columns: auto 1fr auto; gap: 26px; align-items: center; padding: 22px 30px; border-radius: 22px; background: var(--card); border: 1px solid var(--line); box-shadow: 0 20px 50px rgba(0,0,0,.08); transition: opacity .6s .1s, transform .6s .1s; }
+.js .world:not(.go) .hi { opacity: 0; transform: scale(.96); }
+.hi h1 { margin: 0; font: 600 clamp(30px, 4.4vw, 44px)/1 "Space Grotesk", sans-serif; letter-spacing: -.02em; white-space: nowrap; }
+.hi p { margin: 0; color: var(--ink-2); font-size: 16.5px; line-height: 1.5; }
+.hi p b { color: var(--ink); font-weight: 600; }
+.hi .badge { width: 46px; height: 46px; border-radius: 12px; overflow: hidden; border: 2px solid var(--line); }
+.hi .badge img { width: 100%; height: 100%; object-fit: cover; }
+.scrollhint { text-align: center; font: 11px "JetBrains Mono", monospace; letter-spacing: .16em; text-transform: uppercase; color: var(--ink-3); margin-top: 10px; }
+/* the avatar */
+.av { position: absolute; left: 0; top: 0; width: 112px; z-index: 6; pointer-events: none; transition: transform 1.1s cubic-bezier(.45,.05,.25,1); will-change: transform; }
+.av svg { width: 100%; height: auto; display: block; animation: bob 2.6s ease-in-out infinite; }
+.av .say { position: absolute; bottom: 100%; left: 50%; transform: translateX(-50%); white-space: nowrap; font: 12px "JetBrains Mono", monospace; background: var(--ink); color: var(--bg); padding: 5px 10px; border-radius: 10px; opacity: 0; transition: opacity .3s; }
+.av .say.on { opacity: 1; }
+.av.flip svg { transform: scaleX(-1); }
+@keyframes bob { 50% { translate: 0 -8px; } }
+.av #avArm { transform-box: fill-box; transform-origin: 15% 85%; }
+.av.wave #avArm { animation: wave .5s ease-in-out 4 alternate; }
+@keyframes wave { from { rotate: -10deg; } to { rotate: 35deg; } }
+.av #avEyes { transform-box: fill-box; transform-origin: center; animation: blink 4.2s infinite; }
+@keyframes blink { 0%, 94%, 100% { scale: 1 1; } 96% { scale: 1 .1; } }
+.av #avFlame { transform-box: fill-box; transform-origin: top center; animation: flame .18s infinite alternate; }
+@keyframes flame { to { scale: 1 .7; opacity: .7; } }
+/* object open animations (hover, focus, or when the avatar arrives) */
+.obj [data-o] { transform-box: fill-box; transition: transform .6s cubic-bezier(.2,.9,.3,1.2), opacity .4s, fill .3s; }
+.obj .lid { transform-origin: 0% 100%; }
+.obj.open .lid, .obj:hover .lid { transform: rotate(-38deg); }
+.obj .cover { transform-origin: 0% 50%; }
+.obj.open .cover, .obj:hover .cover { transform: perspective(300px) rotateY(-70deg); }
+.obj .flag { transform-origin: 0% 100%; transform: rotate(80deg); }
+.obj.open .flag, .obj:hover .flag { transform: rotate(0); }
+.obj .letter { transform: translateY(14px); opacity: 0; }
+.obj.open .letter, .obj:hover .letter { transform: translateY(-14px); opacity: 1; }
+.obj .tools { transform: translateY(18px); opacity: 0; }
+.obj.open .tools, .obj:hover .tools { transform: translateY(-6px); opacity: 1; }
+.obj .screen { fill: #1d2b26; }
+.obj.open .screen, .obj:hover .screen { fill: #67d7a4; }
+.obj .play { opacity: 0; transform-origin: center; transform: scale(.4); }
+.obj.open .play, .obj:hover .play { opacity: 1; transform: scale(1); }
+.obj .led { fill: #39483f; }
+.obj.open .led, .obj:hover .led { animation: led .5s steps(2) infinite; animation-delay: calc(var(--d) * 90ms); }
+@keyframes led { 0% { fill: #3ddc84; } 100% { fill: #f5b83d; } }
+.obj .sigl { fill: #e5484d; }
+.obj.open .sigl, .obj:hover .sigl { fill: #3ddc84; }
+.obj .trainmv { transition: transform 1.2s ease-in-out; }
+.obj.open .trainmv, .obj:hover .trainmv { transform: translateX(38px); }
+.obj .eye { fill: #4b5563; }
+.obj.open .eye, .obj:hover .eye { fill: #7ef0ff; }
+.obj .wavez { opacity: 0; }
+.obj.open .wavez, .obj:hover .wavez { opacity: 1; animation: pulse 1s ease-out infinite; transform-origin: left center; }
+@keyframes pulse { from { transform: scale(.6); opacity: 1; } to { transform: scale(1.3); opacity: 0; } }
+.obj .spin { transform-origin: center; }
+.obj.open .spin, .obj:hover .spin { animation: spin 3s linear infinite; }
+@keyframes spin { to { transform: translateX(-60px); } }
+.obj .coin { opacity: 0; transform: translateY(-30px); }
+.obj.open .coin, .obj:hover .coin { animation: coin 1.2s ease-in infinite; }
+@keyframes coin { 0% { opacity: 0; transform: translateY(-34px); } 30% { opacity: 1; } 80% { opacity: 1; transform: translateY(4px); } 100% { opacity: 0; transform: translateY(6px); } }
+/* category panel */
+.cat { border: 0; padding: 0; border-radius: 20px; width: min(560px, calc(100vw - 32px)); background: var(--card); color: var(--ink); box-shadow: 0 30px 80px rgba(0,0,0,.3); }
+.cat::backdrop { background: rgba(10,10,10,.35); backdrop-filter: blur(3px); }
+.cat .in { padding: 24px 26px 26px; }
+.cat .x { float: right; border: 1px solid var(--line); background: none; color: inherit; border-radius: 99px; padding: 4px 11px; cursor: pointer; font: 12px "JetBrains Mono", monospace; }
+.cat h2 { font: 600 26px "Space Grotesk", sans-serif; margin: 2px 0 4px; }
+.cat .sub { color: var(--ink-2); margin: 0 0 16px; }
+.cat a.pj { display: block; padding: 14px 16px; border: 1px solid var(--line); border-radius: 14px; margin-top: 10px; text-decoration: none; transition: border-color .2s, transform .2s; }
+.cat a.pj:hover { border-color: var(--green); transform: translateX(3px); }
+.cat a.pj b { display: block; font: 600 17px "Space Grotesk", sans-serif; }
+.cat a.pj span { color: var(--ink-2); font-size: 14px; }
+.cat a.pj em { display: inline-block; margin-top: 6px; font: normal 11px "JetBrains Mono", monospace; letter-spacing: .12em; text-transform: uppercase; color: var(--green); }
+@media (max-width: 760px) {
+  .objs { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+  .obj svg { width: 120px; }
+  .obj .tagl { font-size: 13px; padding: 6px 10px; white-space: normal; text-align: center; }
+  .hi { grid-template-columns: 1fr auto; gap: 10px 14px; padding: 18px; }
+  .hi h1 { grid-column: 1; }
+  .hi p { grid-column: 1 / -1; grid-row: 2; font-size: 15px; }
+  .av { width: 64px; }
+}
+@media (prefers-reduced-motion: reduce) {
+  .obj, .hi { opacity: 1; transform: none; animation: none !important; }
+  .av, .av svg, .av * { animation: none !important; transition: none !important; }
+}

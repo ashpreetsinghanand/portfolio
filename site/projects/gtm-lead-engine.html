@@ -1,84 +1,28 @@
 <!doctype html>
-<html lang="en">
-<head>
-<meta charset="utf-8">
-<meta name="viewport" content="width=device-width, initial-scale=1">
+<html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1">
 <title>GTM lead engine · Ashpreet Singh Anand</title>
-<meta name="description" content="At Zero I took over GTM engineering in Sept 2026 and built the lead engine behind the North American launch: sourcing, de-duplication, enrichment, fit scoring and campaign tooling.">
-<link rel="icon" href="/favicon.svg">
-<link rel="preconnect" href="https://fonts.googleapis.com">
-<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-<link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600&family=JetBrains+Mono:wght@400;500;600&family=Space+Grotesk:wght@500;600&family=STIX+Two+Text:ital@0;1&display=swap" rel="stylesheet">
-<link rel="stylesheet" href="/projects/walk.css">
-</head>
+<meta name="description" content="The lead database and campaign tooling behind Zero&#x27;s North American launch: 2.08M leads and 279K accounts (244K companies and 34K universities), built from nothing."><link rel="icon" href="/favicon.svg"><link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin><link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600&family=JetBrains+Mono:wght@400;500;600&family=Space+Grotesk:wght@500;600&family=STIX+Two+Text:ital@0;1&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="/projects/case.css"></head>
 <body>
-<div class="bar"><span>GTM lead engine · interactive walkthrough</span><a href="/#showcase">✕ Close</a></div>
-<div class="wrap">
-  <aside class="left">
-    <h1>A 2.1M-lead database, built from zero</h1>
-    <p class="lede">At Zero I took over GTM engineering in Sept 2026 and built the lead engine behind the North American launch: sourcing, de-duplication, enrichment, fit scoring and campaign tooling.</p>
-    <div class="stats three"><div class="stat"><b>2.08M</b><span>leads in the CRM</span></div><div class="stat"><b>279K</b><span>companies + universities</span></div><div class="stat"><b>~$0.014</b><span>per lead sourced</span></div></div>
-    <div class="case"><div><b>My role</b><p>Owned GTM engineering from Sept 2026: the sourcing pipelines, CRM schema and imports, scoring and campaign tooling.</p></div><div><b>Built with</b><div class="chips"><span>Node/TS</span><span>Postgres</span><span>Supabase</span><span>Apify</span><span>Hunter</span><span>IPEDS</span></div></div></div>
-    <section class="step" data-i="0">
-      <div class="k">Step 1 · Source</div>
-      <h2>Pull people and organisations from many sources</h2>
-      <p>Scrapers (Apify), Hunter for recruiters, public GitHub profiles, IPEDS for US universities, plus LinkedIn and CSV imports, all mapped into one lead and one account shape. Cost was kept around $0.014 per lead.</p>
-      <div class="math">cost per lead = spend / leads with an email</div>
-      <ul class="defs"><li><code>spend</code> what the scraping runs cost</li><li><code>leads with an email</code> only rows we can actually contact count</li></ul>
-      <div class="ex"><b>EXAMPLE</b>$140 of runs returning 10,000 leads with email = $0.014 a lead.</div>
-    </section>
-    <section class="step" data-i="1">
-      <div class="k">Step 2 · De-duplicate</div>
-      <h2>Collapse duplicates across every source</h2>
-      <p>The same person turns up in several sources with different capitalisation and extra spaces. Normalising the email gives one key, so a person lands in the CRM once.</p>
-      <div class="math">key(<i>p</i>) = lower(trim(email<sub><i>p</i></sub>))</div>
-      <ul class="defs"><li><code>p</code> a person from any source</li><li><code>key</code> what decides “same person”</li></ul>
-      <div class="ex"><b>EXAMPLE</b>“Ana.Diaz@Uni.edu ” and “ana.diaz@uni.edu” have the same key, so they become one lead.</div>
-    </section>
-    <section class="step" data-i="2">
-      <div class="k">Step 3 · Enrich</div>
-      <h2>Enrich each lead and account</h2>
-      <p>Leads get a persona (student, graduate, professional, recruiter, founder…), school or company, and location. Universities are matched to IPEDS records; companies to their domains.</p>
-      <div class="math">persona(<i>p</i>) = first rule that matches <i>p</i></div>
-      <ul class="defs"><li><code>persona</code> which audience a lead belongs to</li><li><code>rule</code> e.g. a .edu email plus a graduation year → student</li></ul>
-      <div class="ex"><b>EXAMPLE</b>A GitHub profile with a .edu email and “Class of 2027” becomes a student at that university.</div>
-    </section>
-    <section class="step" data-i="3">
-      <div class="k">Step 4 · Score</div>
-      <h2>Score how well each lead fits</h2>
-      <p>A weighted score ranks leads so campaigns go to the best fits first.</p>
-      <div class="math">fit(<i>p</i>) = Σ<sub><i>i</i></sub> <i>w</i><sub><i>i</i></sub> · <i>f</i><sub><i>i</i></sub>(<i>p</i>)</div>
-      <ul class="defs"><li><code>f_i</code> a signal between 0 and 1, like target country or graduation year</li><li><code>w_i</code> how much that signal matters</li></ul>
-      <div class="ex"><b>EXAMPLE</b>Country 1 × 0.4 + grad year 0.8 × 0.35 + field 0.4 × 0.25 = 0.40 + 0.28 + 0.10 = 0.78.</div>
-    </section>
-    <section class="step" data-i="4">
-      <div class="k">Step 5 · Load</div>
-      <h2>Load the CRM in bulk</h2>
-      <p>Leads and accounts are imported in batches, with indexes on the lookups campaigns use so queries stay fast as the tables grow past millions of rows.</p>
-      <div class="math">batches = ⌈ <i>n</i> / <i>b</i> ⌉</div>
-      <ul class="defs"><li><code>n</code> rows to import</li><li><code>b</code> rows per batch</li></ul>
-      <div class="ex"><b>EXAMPLE</b>45,000 new leads in batches of 5,000 = 9 imports, each one retryable on its own.</div>
-    </section>
-    <section class="step" data-i="5">
-      <div class="k">Step 6 · Campaign</div>
-      <h2>Campaigns with a funnel and a do-not-contact list</h2>
-      <p>Campaign tooling sends in steps and tracks opens, clicks and unsubscribes per step. Anyone on the do-not-contact list is removed before every send.</p>
-      <div class="math">send = audience ∖ DNC , &nbsp; rate<sub><i>k</i></sub> = reached<sub><i>k</i></sub> / reached<sub><i>k</i>−1</sub></div>
-      <ul class="defs"><li><code>∖</code> means “minus”</li><li><code>DNC</code> people who opted out</li><li><code>rate_k</code> conversion from one funnel step to the next</li></ul>
-      <div class="ex"><b>EXAMPLE</b>10,000 in the audience, 120 on the DNC list → 9,880 sends. 2,470 opens / 9,880 = 25% open rate.</div>
-    </section>
-    <p class="note">The examples use made-up names and sizes to show the idea. The numbers in the boxes up top are real.</p>
-    <div class="more-walks">More walkthroughs: <a href="/projects/fcm-notifications">Rider notifications</a> <a href="/projects/video-streaming">Video streaming</a> <a href="/projects/ai-coworkers">AI coworkers</a> <a href="/projects/cost-cutting">Cost cutting</a> <a href="/projects/release-pipeline">Release pipeline</a></div>
-  </aside>
-  <main class="stage">
-    <canvas id="c" aria-label="Animated diagram of GTM lead engine"></canvas>
-    <div class="cap"><div class="n" id="capn"></div><div class="t" id="capt"></div></div>
-    <div class="ctl"><button id="play">▶ Play</button><button id="reset">⟲ View</button></div>
-    <div class="hint">Drag to rotate the scene.</div>
-    <nav class="steps" id="steps"></nav>
-  </main>
-</div>
-<script>window.WALK = {"nodes": [{"id": "src", "x": -7.6, "z": 0, "w": 1.6, "d": 2.4, "h": 0.6, "kind": "grid", "cols": 2, "rows": 3, "label": "sources"}, {"id": "dedupe", "x": -4.4, "z": 0, "w": 1.3, "d": 1.3, "h": 1.1, "label": "de-duplicate"}, {"id": "enrich", "x": -1.4, "z": -1.3, "w": 1.3, "d": 1.1, "h": 0.9, "label": "enrich"}, {"id": "score", "x": -1.4, "z": 1.5, "w": 1.3, "d": 1.1, "h": 0.9, "label": "fit score"}, {"id": "crm", "x": 2.0, "z": 0, "w": 1.6, "d": 1.8, "h": 1.6, "kind": "stack", "layers": 5, "label": "CRM"}, {"id": "camp", "x": 5.2, "z": 0, "w": 1.4, "d": 1.4, "h": 0.9, "label": "campaigns"}, {"id": "dnc", "x": 5.2, "z": -2.4, "w": 1.1, "d": 0.8, "h": 0.5, "label": "do-not-contact"}, {"id": "funnel", "x": 8.2, "z": 0, "w": 1.4, "d": 1.8, "h": 1.0, "kind": "stack", "layers": 4, "label": "funnel"}], "steps": [{"name": "Source", "title": "Many sources, one shape", "lit": ["src", "dedupe"], "flows": [["src", "dedupe", "b", 6]], "tags": {"src": "scrapers \u00b7 APIs \u00b7 CSV"}}, {"name": "De-duplicate", "title": "One person, one row", "lit": ["dedupe"], "flows": [["src", "dedupe", "b", 4]], "tags": {"dedupe": "2.6M \u2192 2.08M"}}, {"name": "Enrich", "title": "Fill in the gaps", "lit": ["dedupe", "enrich"], "flows": [["dedupe", "enrich", "g", 4]], "tags": {"enrich": "+ school \u00b7 role \u00b7 city"}}, {"name": "Score", "title": "Who fits best", "lit": ["enrich", "score"], "flows": [["enrich", "score", "g", 4]], "tags": {"score": "fit 0.78"}}, {"name": "Load", "title": "Into the CRM, in bulk", "lit": ["score", "crm"], "flows": [["score", "crm", "g", 6]], "tags": {"crm": "2.08M leads \u00b7 279K accounts"}}, {"name": "Campaign", "title": "Send, track, respect opt-outs", "lit": ["crm", "camp", "dnc", "funnel"], "flows": [["crm", "camp", "g", 4], ["dnc", "camp", "r", 2], ["camp", "funnel", "g", 4]], "tags": {"funnel": "open \u00b7 click \u00b7 reply"}, "hot": {"dnc": "r"}}]};</script>
-<script src="/projects/walk.js"></script>
-</body>
-</html>
+<header class="cbar"><a href="/" class="me"><i></i>Ashpreet Singh Anand</a><a href="/resume" class="pill">Resume</a></header>
+<article class="case">
+<a class="back" href="/#showcase">← Back</a>
+<div class="kick">GTM data</div>
+<h1>GTM lead engine</h1>
+<p class="lede">At Zero I took over GTM engineering in Sept 2026 and built the lead engine behind the North American launch: sourcing, de-duplication, enrichment, fit scoring and campaign tooling.</p>
+<div class="cstats"><div><b>2.08M</b><span>leads in the CRM</span></div><div><b>279K</b><span>companies + universities</span></div><div><b>~$0.014</b><span>per lead sourced</span></div></div>
+<h3>What it is</h3><p>The lead database and campaign tooling behind Zero's North American launch: 2.08M leads and 279K accounts (244K companies and 34K universities), built from nothing.</p>
+<h3>What it's for</h3><p>A launch needs people to talk to. Buying lists is expensive and stale, so we sourced our own and kept only leads we could actually reach.</p>
+<h3>How it was built</h3><p>Sourcing pipelines pull people and organisations from scrapers, Hunter, public GitHub profiles, IPEDS and imports, all mapped to one lead and one account shape. A normalised email key removes duplicates across sources. Leads are enriched with a persona, school or company and location, then fit-scored with weighted signals. Everything loads into the CRM in retryable batches, and campaigns send in steps with a do-not-contact list applied before every send.</p>
+<p class="rl">Results:</p><ul class="res"><li>2,080,617 leads (2.07M with an email)</li><li>278,550 accounts: 244K companies, 34K universities</li><li>First 537K leads in about 5 weeks at ~$0.014 a lead</li></ul>
+<h3>See it working</h3>
+<a class="see" href="/walk/gtm-lead-engine" aria-label="Open the interactive walkthrough of GTM lead engine">
+<iframe src="/walk/gtm-lead-engine?thumb" title="Preview of the walkthrough" loading="lazy" tabindex="-1" aria-hidden="true"></iframe>
+<div class="seeo"><b>GTM lead engine</b><span class="btn">▶ Open interactive walkthrough</span><small>6 chapters · scroll to explore</small></div>
+</a>
+<h3>My role</h3><p>Owned GTM engineering from Sept 2026: the sourcing pipelines, CRM schema and imports, scoring and campaign tooling.</p>
+<h3>Built with</h3><div class="chips"><span>Node/TS</span><span>Postgres</span><span>Supabase</span><span>Apify</span><span>Hunter</span><span>IPEDS</span></div>
+<h3>Concepts</h3><div class="con"><a href="https://en.wikipedia.org/wiki/Record_linkage" target="_blank" rel="noopener">Entity resolution ↗</a><a href="https://en.wikipedia.org/wiki/Lead_scoring" target="_blank" rel="noopener">Lead scoring ↗</a><a href="https://nces.ed.gov/ipeds/" target="_blank" rel="noopener">IPEDS ↗</a><a href="https://www.postgresql.org/docs/current/sql-copy.html" target="_blank" rel="noopener">Postgres COPY ↗</a></div>
+<a class="next" href="/projects/fcm-notifications">Next project: Rider notification service →</a>
+</article>
+</body></html>

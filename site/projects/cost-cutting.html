@@ -1,84 +1,28 @@
 <!doctype html>
-<html lang="en">
-<head>
-<meta charset="utf-8">
-<meta name="viewport" content="width=device-width, initial-scale=1">
+<html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1">
 <title>How I cut cloud and AI cost · Ashpreet Singh Anand</title>
-<meta name="description" content="At Zero I treated cost like a bug: measure it, find the biggest leak, fix it in code, and confirm it on the bill. The same playbook covered LLM calls on Bedrock and Anthropic and the CI that builds every release.">
-<link rel="icon" href="/favicon.svg">
-<link rel="preconnect" href="https://fonts.googleapis.com">
-<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-<link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600&family=JetBrains+Mono:wght@400;500;600&family=Space+Grotesk:wght@500;600&family=STIX+Two+Text:ital@0;1&display=swap" rel="stylesheet">
-<link rel="stylesheet" href="/projects/walk.css">
-</head>
+<meta name="description" content="The way I cut cloud and AI spend at Zero: meter every model call and every CI build, audit the bill to find the biggest leak, fix it in code, then check the bill again."><link rel="icon" href="/favicon.svg"><link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin><link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600&family=JetBrains+Mono:wght@400;500;600&family=Space+Grotesk:wght@500;600&family=STIX+Two+Text:ital@0;1&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="/projects/case.css"></head>
 <body>
-<div class="bar"><span>How I cut cloud and AI cost · interactive walkthrough</span><a href="/#showcase">✕ Close</a></div>
-<div class="wrap">
-  <aside class="left">
-    <h1>Cutting cloud and AI cost without slowing anyone down</h1>
-    <p class="lede">At Zero I treated cost like a bug: measure it, find the biggest leak, fix it in code, and confirm it on the bill. The same playbook covered LLM calls on Bedrock and Anthropic and the CI that builds every release.</p>
-    <div class="stats three"><div class="stat"><b>~$3K/mo</b><span>savings found in one audit</span></div><div class="stat"><b>22×</b><span>cheaper per CI push</span></div><div class="stat"><b>≤$1,200</b><span>AI agent per month, from $1,850</span></div></div>
-    <div class="case"><div><b>My role</b><p>Led cost work across Zero's AI and CI as a platform engineer: metering, the Bedrock audit, prompt caching, model fixes, spend caps and spot CI.</p></div><div><b>Built with</b><div class="chips"><span>AWS Bedrock</span><span>Anthropic</span><span>LiteLLM</span><span>GitHub Actions</span><span>EC2 Spot</span><span>ECR</span></div></div></div>
-    <section class="step" data-i="0">
-      <div class="k">Step 1 · Measure</div>
-      <h2>Meter every call, then audit the bill</h2>
-      <p>I added cost metering to the FinOps service, ranked API routes by what they cost per learner, and built a tracker that shows whether each prompt is cached, by provider. In Dec 2026 I audited Bedrock spend from the bill and logs and traced each top line to its code: 53 findings and about $3,000 a month of recurring savings. The owning teams have already landed about $820 a month of it.</p>
-      <div class="math">cost = Σ<sub><i>c</i></sub> ( in<sub><i>c</i></sub> · p<sub>in</sub> + out<sub><i>c</i></sub> · p<sub>out</sub> ) , &nbsp; priority = saving ÷ effort</div>
-      <ul class="defs"><li><code>c</code> one model call</li><li><code>in, out</code> input and output tokens</li><li><code>p</code> price per token</li><li><code>saving ÷ effort</code> fix the biggest leak per hour of work first</li></ul>
-      <div class="ex"><b>EXAMPLE</b>10,000 calls a day × 24K input tokens at $3 per million = $720 a day in input alone. A $400/month leak fixed with a one-line timeout comes before a $600/month one that needs a redesign.</div>
-    </section>
-    <section class="step" data-i="1">
-      <div class="k">Step 2 · Cache</div>
-      <h2>Cache the part of the prompt that never changes</h2>
-      <p>Most prompts start with the same tools and instructions. I made Bedrock cache points apply automatically and moved the changing parts to the end. One daily job alone had been sending ~270–380 uncached calls a day at ~24K tokens each.</p>
-      <div class="math">billed ≈ new + 0.1 × cached</div>
-      <ul class="defs"><li><code>cached</code> tokens read from the prompt cache</li><li><code>0.1</code> a cache read costs about a tenth of a normal input token</li></ul>
-      <div class="ex"><b>EXAMPLE</b>A 24K-token prompt with a 20K stable head: 4K + 0.1 × 20K = 6K billed instead of 24K, 75% less on every repeat.</div>
-    </section>
-    <section class="step" data-i="2">
-      <div class="k">Step 3 · Right model</div>
-      <h2>Stop cheap calls spilling onto the expensive model</h2>
-      <p>A batch job used a cheap model with a token budget so tight that 98.5% of calls ran out and retried on a pricier one. Giving it room to reason cut that to about 25%, an estimated $335 a month.</p>
-      <div class="math">E[cost] = p · c<sub>big</sub> + (1 − p) · c<sub>small</sub></div>
-      <ul class="defs"><li><code>p</code> share of calls that overflow to the big model</li><li><code>c</code> cost of one call on each model</li></ul>
-      <div class="ex"><b>EXAMPLE</b>With c_small = $0.002 and c_big = $0.03: p = 0.985 gives $0.0296 a call; p = 0.25 gives $0.009, about 3× cheaper.</div>
-    </section>
-    <section class="step" data-i="3">
-      <div class="k">Step 4 · Cap</div>
-      <h2>Put a daily cap on the AI agents</h2>
-      <p>The AI bug-fixing agent hit $1,850 in its peak month. I added a hard $40 a day cap and made the top model opt-in, so the worst case became about $1,200 a month. I also closed an open WebSocket that let anyone run AI calls without signing in.</p>
-      <div class="math">monthly ≤ 30 × daily cap</div>
-      <ul class="defs"><li><code>daily cap</code> the agent stops spending once it is reached</li></ul>
-      <div class="ex"><b>EXAMPLE</b>30 × $40 = $1,200, down from a $1,850 peak, with no change to how fixes are reviewed.</div>
-    </section>
-    <section class="step" data-i="4">
-      <div class="k">Step 5 · Cheap CI</div>
-      <h2>Run CI on spot machines with warm caches</h2>
-      <p>The required check on the busiest repo moved off Windows build servers onto Linux spot runners: about $0.18 to $0.008 a push, 22× cheaper. Docker layer caches in ECR and skipping a ~10-minute signing-tool reinstall cut minutes from every build.</p>
-      <div class="math">cost per push = minutes × price per minute</div>
-      <ul class="defs"><li><code>minutes</code> how long the check runs</li><li><code>price per minute</code> spot Linux is far cheaper than on-demand Windows</li></ul>
-      <div class="ex"><b>EXAMPLE</b>Layer caching on one app saves about 120 build-minutes a week; skipping npm ci takes a build from ~110 s to ~50 s.</div>
-    </section>
-    <section class="step" data-i="5">
-      <div class="k">Step 6 · Confirm</div>
-      <h2>Confirm every saving on the real bill</h2>
-      <p>A fix only counts once the bill moves. After the coaching prompt change shipped, Bedrock spend for that route fell by about $10 a day, and I checked it before calling it done.</p>
-      <div class="math">saving = spend<sub>before</sub> − spend<sub>after</sub> &nbsp;(same traffic)</div>
-      <ul class="defs"><li><code>same traffic</code> compare like for like, or a quiet day looks like a win</li></ul>
-      <div class="ex"><b>EXAMPLE</b>$31/day the week before, $21/day after, with similar traffic: ~$10/day, about $300 a month.</div>
-    </section>
-    <p class="note">Dollar figures come from merged PRs, the AWS bill and Bedrock logs; ones marked as estimates are worked out from prices and token counts. The worked examples use round numbers to show the idea.</p>
-    <div class="more-walks">More walkthroughs: <a href="/projects/fcm-notifications">Rider notifications</a> <a href="/projects/video-streaming">Video streaming</a> <a href="/projects/ai-coworkers">AI coworkers</a> <a href="/projects/gtm-lead-engine">GTM lead engine</a> <a href="/projects/release-pipeline">Release pipeline</a></div>
-  </aside>
-  <main class="stage">
-    <canvas id="c" aria-label="Animated diagram of How I cut cloud and AI cost"></canvas>
-    <div class="cap"><div class="n" id="capn"></div><div class="t" id="capt"></div></div>
-    <div class="ctl"><button id="play">▶ Play</button><button id="reset">⟲ View</button></div>
-    <div class="hint">Drag to rotate the scene.</div>
-    <nav class="steps" id="steps"></nav>
-  </main>
-</div>
-<script>window.WALK = {"nodes": [{"id": "calls", "x": -7.6, "z": -1.2, "w": 1.6, "d": 1.6, "h": 0.5, "kind": "grid", "cols": 3, "rows": 3, "label": "LLM calls"}, {"id": "builds", "x": -7.6, "z": 1.5, "w": 1.6, "d": 1.4, "h": 0.5, "kind": "grid", "cols": 3, "rows": 2, "label": "CI builds"}, {"id": "meter", "x": -4.2, "z": 0, "w": 1.3, "d": 1.6, "h": 1.4, "kind": "stack", "layers": 4, "label": "meter + audit"}, {"id": "cache", "x": -1.0, "z": -2.1, "w": 1.0, "d": 0.8, "h": 0.7, "label": "prompt cache"}, {"id": "model", "x": 0.9, "z": -0.7, "w": 1.0, "d": 0.8, "h": 0.7, "label": "right model"}, {"id": "cap", "x": -1.0, "z": 0.7, "w": 1.0, "d": 0.8, "h": 0.7, "label": "daily cap"}, {"id": "spot", "x": 0.9, "z": 2.1, "w": 1.0, "d": 0.8, "h": 0.7, "label": "spot + cache"}, {"id": "bill", "x": 4.0, "z": 0.2, "w": 1.6, "d": 1.8, "h": 1.6, "kind": "stack", "layers": 5, "label": "the bill"}, {"id": "check", "x": 7.4, "z": 0.2, "w": 1.3, "d": 1.1, "h": 0.8, "label": "confirmed"}], "steps": [{"name": "Measure", "title": "Meter it, then audit the biggest leak", "lit": ["calls", "builds", "meter"], "flows": [["calls", "meter", "b", 4], ["builds", "meter", "b", 3]], "tags": {"meter": "53 findings \u00b7 ~$3K/mo"}}, {"name": "Cache", "title": "Pay once for the same prompt", "lit": ["meter", "cache", "bill"], "flows": [["meter", "cache", "g", 3], ["cache", "bill", "g", 3]], "tags": {"cache": "stable prefix cached"}}, {"name": "Right model", "title": "Small model first, and make it fit", "lit": ["meter", "model", "bill"], "flows": [["meter", "model", "g", 3], ["model", "bill", "g", 3]], "tags": {"model": "overflow 98.5% \u2192 ~25%"}}, {"name": "Cap", "title": "A hard ceiling on runaway agents", "lit": ["meter", "cap", "bill"], "flows": [["meter", "cap", "y", 3], ["cap", "bill", "g", 3]], "tags": {"cap": "$40 / day"}, "hot": {"cap": "y"}}, {"name": "Cheap CI", "title": "Spot machines and warm caches", "lit": ["builds", "spot", "bill"], "flows": [["builds", "spot", "g", 4], ["spot", "bill", "g", 3]], "tags": {"spot": "$0.18 \u2192 $0.008 / push"}}, {"name": "Confirm", "title": "Trust the bill, not the plan", "lit": ["bill", "check"], "flows": [["bill", "check", "g", 4]], "tags": {"check": "\u2212$10/day \u2713"}}]};</script>
-<script src="/projects/walk.js"></script>
-</body>
-</html>
+<header class="cbar"><a href="/" class="me"><i></i>Ashpreet Singh Anand</a><a href="/resume" class="pill">Resume</a></header>
+<article class="case">
+<a class="back" href="/#showcase">← Back</a>
+<div class="kick">Platform & CI/CD</div>
+<h1>How I cut cloud and AI cost</h1>
+<p class="lede">At Zero I treated cost like a bug: measure it, find the biggest leak, fix it in code, and confirm it on the bill. The same playbook covered LLM calls on Bedrock and Anthropic and the CI that builds every release.</p>
+<div class="cstats"><div><b>~$3K/mo</b><span>savings found in one audit</span></div><div><b>22×</b><span>cheaper per CI push</span></div><div><b>≤$1,200</b><span>AI agent per month, from $1,850</span></div></div>
+<h3>What it is</h3><p>The way I cut cloud and AI spend at Zero: meter every model call and every CI build, audit the bill to find the biggest leak, fix it in code, then check the bill again.</p>
+<h3>What it's for</h3><p>As usage grew from 55 to 9.6K weekly users, AI and CI spend grew with it. Cost was spread across dozens of prompts, agents and pipelines, so nobody could see which line was the leak.</p>
+<h3>How it was built</h3><p>I added cost metering and per-route cost ranking, and a tracker of which prompts are cached on Bedrock, Anthropic and Gemini. I then audited Bedrock spend from the bill and invocation logs and traced each top line to its code. Fixes followed the leaks: automatic prompt cache points, a token budget that stopped cheap calls spilling onto a pricier model, a hard daily cap on the AI bug-fixing agent, sign-in on an open AI WebSocket, and CI moved to Linux spot runners with warm Docker layer caches.</p>
+<p class="rl">Results:</p><ul class="res"><li>Bedrock audit: 53 findings, ~$3K/month of savings found; ~$820/month already landed by the owning teams</li><li>AI agent $1,850 → ≤$1,200/month with a $40/day cap</li><li>Cheap-model overflow 98.5% → ~25% (est. ~$335/month)</li><li>Required PR check $0.18 → $0.008 per push (22× cheaper, est.)</li></ul>
+<h3>See it working</h3>
+<a class="see" href="/walk/cost-cutting" aria-label="Open the interactive walkthrough of How I cut cloud and AI cost">
+<iframe src="/walk/cost-cutting?thumb" title="Preview of the walkthrough" loading="lazy" tabindex="-1" aria-hidden="true"></iframe>
+<div class="seeo"><b>How I cut cloud and AI cost</b><span class="btn">▶ Open interactive walkthrough</span><small>6 chapters · scroll to explore</small></div>
+</a>
+<h3>My role</h3><p>Led cost work across Zero's AI and CI as a platform engineer: metering, the Bedrock audit, prompt caching, model fixes, spend caps and spot CI.</p>
+<h3>Built with</h3><div class="chips"><span>AWS Bedrock</span><span>Anthropic</span><span>LiteLLM</span><span>GitHub Actions</span><span>EC2 Spot</span><span>ECR</span></div>
+<h3>Concepts</h3><div class="con"><a href="https://docs.aws.amazon.com/bedrock/latest/userguide/prompt-caching.html" target="_blank" rel="noopener">Prompt caching ↗</a><a href="https://aws.amazon.com/ec2/spot/" target="_blank" rel="noopener">EC2 Spot ↗</a><a href="https://docs.docker.com/build/cache/backends/registry/" target="_blank" rel="noopener">Docker layer cache ↗</a><a href="https://www.finops.org/introduction/what-is-finops/" target="_blank" rel="noopener">FinOps ↗</a></div>
+<a class="next" href="/projects/ai-coworkers">Next project: Real-time AI coworkers →</a>
+</article>
+</body></html>

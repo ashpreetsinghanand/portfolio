@@ -1,84 +1,28 @@
 <!doctype html>
-<html lang="en">
-<head>
-<meta charset="utf-8">
-<meta name="viewport" content="width=device-width, initial-scale=1">
+<html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1">
 <title>Course video streaming · Ashpreet Singh Anand</title>
-<meta name="description" content="What I built for tryweb3.tools and web3verse.academy: course videos streamed over HLS that adapt to each learner&#x27;s connection, with an interactive transcript synced word by word, behind Firebase sign-in.">
-<link rel="icon" href="/favicon.svg">
-<link rel="preconnect" href="https://fonts.googleapis.com">
-<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-<link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600&family=JetBrains+Mono:wght@400;500;600&family=Space+Grotesk:wght@500;600&family=STIX+Two+Text:ital@0;1&display=swap" rel="stylesheet">
-<link rel="stylesheet" href="/projects/walk.css">
-</head>
+<meta name="description" content="Course video for tryweb3.tools and web3verse.academy: lessons streamed over HLS and MPEG-DASH with adaptive bitrate, in an interactive Video.js player with a transcript that highlights and seeks word by word."><link rel="icon" href="/favicon.svg"><link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin><link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600&family=JetBrains+Mono:wght@400;500;600&family=Space+Grotesk:wght@500;600&family=STIX+Two+Text:ital@0;1&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="/projects/case.css"></head>
 <body>
-<div class="bar"><span>Course video streaming · interactive walkthrough</span><a href="/#showcase">✕ Close</a></div>
-<div class="wrap">
-  <aside class="left">
-    <h1>Adaptive video lessons with a transcript you can click</h1>
-    <p class="lede">What I built for tryweb3.tools and web3verse.academy: course videos streamed over HLS that adapt to each learner's connection, with an interactive transcript synced word by word, behind Firebase sign-in.</p>
-    <div class="stats three"><div class="stat"><b>HLS</b><span>adaptive streaming</span></div><div class="stat"><b>Word-level</b><span>transcript sync</span></div><div class="stat"><b>2 sites</b><span>tryweb3.tools + academy</span></div></div>
-    <div class="case"><div><b>My role</b><p>Built both platforms as a software engineer intern at Web3verse Academy: the streaming player, the transcript sync and the sign-in flow.</p></div><div><b>Built with</b><div class="chips"><span>HLS</span><span>React</span><span>Next.js</span><span>Hyperaudio Lite</span><span>Firebase Auth</span></div></div></div>
-    <section class="step" data-i="0">
-      <div class="k">Step 1 · Encode</div>
-      <h2>Encode one lesson into a quality ladder</h2>
-      <p>Each lesson is encoded at several resolutions and bitrates, so a learner on fibre and one on a phone hotspot can both watch without stalls.</p>
-      <div class="math">ladder = {(1080p, 5 Mb/s), (720p, 2.8 Mb/s), (360p, 0.8 Mb/s)}</div>
-      <ul class="defs"><li><code>ladder</code> the set of quality levels</li><li><code>Mb/s</code> megabits per second</li></ul>
-      <div class="ex"><b>EXAMPLE</b>A 30-minute lesson becomes three copies of the same video at different quality levels.</div>
-    </section>
-    <section class="step" data-i="1">
-      <div class="k">Step 2 · Segment</div>
-      <h2>Cut every quality level into short segments</h2>
-      <p>HLS splits each copy into a few seconds per file. The player downloads segment by segment, so it can switch quality at any boundary.</p>
-      <div class="math">segments = ⌈ <i>D</i> / <i>s</i> ⌉</div>
-      <ul class="defs"><li><code>D</code> lesson length in seconds</li><li><code>s</code> segment length in seconds</li></ul>
-      <div class="ex"><b>EXAMPLE</b>D = 1,800 s and s = 6 s → 300 segments per quality level, 900 files in all.</div>
-    </section>
-    <section class="step" data-i="2">
-      <div class="k">Step 3 · Playlists</div>
-      <h2>Playlists tell the player what exists</h2>
-      <p>A master playlist lists the quality levels; each level's playlist lists its segments in order. The player only needs the master URL to start.</p>
-      <div class="math">master → {level<sub>1</sub>, …, level<sub><i>k</i></sub>} , &nbsp;level<sub><i>i</i></sub> → [seg<sub>1</sub>, …, seg<sub><i>n</i></sub>]</div>
-      <ul class="defs"><li><code>k</code> number of quality levels</li><li><code>n</code> segments per level</li></ul>
-      <div class="ex"><b>EXAMPLE</b>master.m3u8 lists 1080p, 720p and 360p; 720p.m3u8 lists 720p_000.ts … 720p_299.ts.</div>
-    </section>
-    <section class="step" data-i="3">
-      <div class="k">Step 4 · Sign in</div>
-      <h2>Firebase sign-in gates the course</h2>
-      <p>The player only loads a lesson after Firebase Auth confirms who the learner is, so course content stays behind sign-in.</p>
-      <div class="math">play(<i>u</i>, <i>v</i>) ⇔ signedIn(<i>u</i>) ∧ enrolled(<i>u</i>, <i>v</i>)</div>
-      <ul class="defs"><li><code>u</code> a learner</li><li><code>v</code> a video</li><li><code>∧</code> means “and”</li></ul>
-      <div class="ex"><b>EXAMPLE</b>A signed-in learner on the course page gets the stream; a logged-out visitor sees the sign-in screen.</div>
-    </section>
-    <section class="step" data-i="4">
-      <div class="k">Step 5 · Adapt</div>
-      <h2>The player picks quality as the network changes</h2>
-      <p>While playing, the player measures how fast segments arrive and picks the best quality that fits with some headroom. If the network drops, the next segment comes from a lower level instead of buffering.</p>
-      <div class="math">level = max { <i>i</i> : bitrate<sub><i>i</i></sub> ≤ 0.8 × throughput }</div>
-      <ul class="defs"><li><code>throughput</code> measured download speed</li><li><code>0.8</code> headroom so the buffer keeps filling</li></ul>
-      <div class="ex"><b>EXAMPLE</b>Throughput 3.6 Mb/s → 0.8 × 3.6 = 2.88, so 720p (2.8 Mb/s) is picked. On a 1.2 Mb/s train connection it drops to 360p.</div>
-    </section>
-    <section class="step" data-i="5">
-      <div class="k">Step 6 · Transcript</div>
-      <h2>An interactive transcript in sync with the video</h2>
-      <p>Every transcript word has a start and end time. As the video plays the current word is highlighted, and clicking any word jumps the video there.</p>
-      <div class="math">active = <i>w</i> &nbsp;where&nbsp; start<sub><i>w</i></sub> ≤ <i>t</i> &lt; end<sub><i>w</i></sub></div>
-      <ul class="defs"><li><code>t</code> current playback time</li><li><code>w</code> a word in the transcript</li></ul>
-      <div class="ex"><b>EXAMPLE</b>“contract” spans 61.20–61.65 s. At t = 61.4 s it is highlighted; clicking it seeks the player to 61.20 s.</div>
-    </section>
-    <p class="note">The examples use made-up names and sizes to show the idea. The numbers in the boxes up top are real.</p>
-    <div class="more-walks">More walkthroughs: <a href="/projects/fcm-notifications">Rider notifications</a> <a href="/projects/ai-coworkers">AI coworkers</a> <a href="/projects/gtm-lead-engine">GTM lead engine</a> <a href="/projects/cost-cutting">Cost cutting</a> <a href="/projects/release-pipeline">Release pipeline</a></div>
-  </aside>
-  <main class="stage">
-    <canvas id="c" aria-label="Animated diagram of Course video streaming"></canvas>
-    <div class="cap"><div class="n" id="capn"></div><div class="t" id="capt"></div></div>
-    <div class="ctl"><button id="play">▶ Play</button><button id="reset">⟲ View</button></div>
-    <div class="hint">Drag to rotate the scene.</div>
-    <nav class="steps" id="steps"></nav>
-  </main>
-</div>
-<script>window.WALK = {"nodes": [{"id": "src", "x": -7.5, "z": 0, "w": 1.3, "d": 1.0, "h": 1.0, "label": "lesson video"}, {"id": "enc", "x": -4.5, "z": 0, "w": 1.4, "d": 1.4, "h": 1.5, "kind": "stack", "layers": 3, "label": "encode ladder"}, {"id": "seg", "x": -1.2, "z": 0, "w": 2.2, "d": 2.4, "h": 0.3, "kind": "grid", "cols": 5, "rows": 3, "label": "segments"}, {"id": "m3u8", "x": -1.2, "z": -2.8, "w": 1.2, "d": 0.8, "h": 0.5, "label": "playlists"}, {"id": "auth", "x": 2.2, "z": -2.6, "w": 1.1, "d": 0.9, "h": 0.7, "label": "Firebase auth"}, {"id": "player", "x": 2.6, "z": 0.4, "w": 1.6, "d": 1.2, "h": 1.0, "label": "player"}, {"id": "tx", "x": 6.2, "z": 0.4, "w": 1.8, "d": 1.3, "h": 0.6, "label": "transcript"}], "steps": [{"name": "Encode", "title": "One video, several qualities", "lit": ["src", "enc"], "flows": [["src", "enc", "b", 4]], "tags": {"enc": "1080p \u00b7 720p \u00b7 360p"}}, {"name": "Segment", "title": "Cut into short pieces", "lit": ["enc", "seg"], "flows": [["enc", "seg", "g", 5]], "tags": {"seg": "300 \u00d7 6 s"}}, {"name": "Playlists", "title": "Playlists point the way", "lit": ["seg", "m3u8"], "flows": [["seg", "m3u8", "b", 3]], "tags": {"m3u8": "master.m3u8"}}, {"name": "Sign in", "title": "Only signed-in learners", "lit": ["auth", "player"], "flows": [["auth", "player", "y", 3]], "tags": {"auth": "token \u2713"}}, {"name": "Adapt", "title": "Pick quality from bandwidth", "lit": ["m3u8", "seg", "player"], "flows": [["seg", "player", "g", 6], ["m3u8", "player", "b", 2]], "tags": {"player": "720p @ 3.6 Mb/s"}}, {"name": "Transcript", "title": "Words light up as they are said", "lit": ["player", "tx"], "flows": [["player", "tx", "g", 4], ["tx", "player", "b", 2]], "tags": {"tx": "\u201c\u2026smart contract\u2026\u201d"}}]};</script>
-<script src="/projects/walk.js"></script>
-</body>
-</html>
+<header class="cbar"><a href="/" class="me"><i></i>Ashpreet Singh Anand</a><a href="/resume" class="pill">Resume</a></header>
+<article class="case">
+<a class="back" href="/#showcase">← Back</a>
+<div class="kick">Backend & streaming</div>
+<h1>Course video streaming</h1>
+<p class="lede">What I built for tryweb3.tools and web3verse.academy: course videos streamed over HLS and MPEG-DASH with adaptive bitrate, in an interactive Video.js player with a transcript synced word by word, behind Firebase sign-in.</p>
+<div class="cstats"><div><b>HLS + DASH</b><span>adaptive bitrate</span></div><div><b>Video.js</b><span>interactive player</span></div><div><b>Word-level</b><span>transcript sync</span></div></div>
+<h3>What it is</h3><p>Course video for tryweb3.tools and web3verse.academy: lessons streamed over HLS and MPEG-DASH with adaptive bitrate, in an interactive Video.js player with a transcript that highlights and seeks word by word.</p>
+<h3>What it's for</h3><p>Learners watch on everything from fibre to a phone hotspot. A video that stalls loses them, and a transcript they can click makes a long lesson easy to search and revisit.</p>
+<h3>How it was built</h3><p>Each lesson is encoded into a quality ladder and cut into short segments, described by an HLS .m3u8 playlist and a DASH .mpd manifest. A Video.js player picks the best level the measured bandwidth allows and switches at segment boundaries instead of buffering. Every transcript word carries timestamps, so the current word lights up as it is spoken and clicking any word seeks the video there. Firebase Auth keeps lessons behind sign-in.</p>
+<p class="rl">Results:</p><ul class="res"><li>Adaptive bitrate streaming over HLS and MPEG-DASH</li><li>Interactive Video.js player with word-level transcript sync</li><li>Two live platforms: tryweb3.tools and web3verse.academy</li></ul>
+<h3>See it working</h3>
+<a class="see" href="/walk/video-streaming" aria-label="Open the interactive walkthrough of Course video streaming">
+<iframe src="/walk/video-streaming?thumb" title="Preview of the walkthrough" loading="lazy" tabindex="-1" aria-hidden="true"></iframe>
+<div class="seeo"><b>Course video streaming</b><span class="btn">▶ Open interactive walkthrough</span><small>6 chapters · scroll to explore</small></div>
+</a>
+<h3>My role</h3><p>Built both platforms as a software engineer intern at Web3verse Academy: the HLS/DASH streaming setup, the interactive Video.js player, the transcript sync and the sign-in flow.</p>
+<h3>Built with</h3><div class="chips"><span>HLS</span><span>MPEG-DASH</span><span>Video.js</span><span>React</span><span>Next.js</span><span>Hyperaudio Lite</span><span>Firebase Auth</span></div>
+<h3>Concepts</h3><div class="con"><a href="https://datatracker.ietf.org/doc/html/rfc8216" target="_blank" rel="noopener">HLS (RFC 8216) ↗</a><a href="https://dashif.org/" target="_blank" rel="noopener">MPEG-DASH ↗</a><a href="https://en.wikipedia.org/wiki/Adaptive_bitrate_streaming" target="_blank" rel="noopener">Adaptive bitrate ↗</a><a href="https://videojs.com/" target="_blank" rel="noopener">Video.js ↗</a><a href="https://github.com/hyperaudio/hyperaudio-lite" target="_blank" rel="noopener">Hyperaudio Lite ↗</a></div>
+<a class="next" href="/projects/release-pipeline">Next project: Release pipeline →</a>
+</article>
+</body></html>
